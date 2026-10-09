@@ -1,1 +1,169 @@
-{"version": 1, "disciplines": [{"id": "portugues", "name": "Língua Portuguesa", "subjects": ["Acentuação Gráfica", "Advérbios", "Classes Gramaticais", "Colocação Pronominal", "Conjunções", "Crase", "Pontuação", "Sujeito e Termos da Oração"], "count": 90, "explanations": 90}, {"id": "matematica", "name": "Matemática", "subjects": ["Equação do 1º Grau", "Porcentagem"], "count": 60, "explanations": 60}, {"id": "informatica", "name": "Informática", "subjects": ["Microsoft Excel", "Google Chrome", "Malwares e Segurança", "Windows 11", "Microsoft Word", "Hardware", "Software"], "count": 777, "explanations": 777}, {"id": "direito", "name": "Noções de Direito", "subjects": ["Direitos e Deveres Individuais e Coletivos"], "count": 159, "explanations": 159}, {"id": "direitoadministrativo", "name": "Direito Administrativo", "subjects": ["Organização da Administração Pública"], "count": 150, "explanations": 50}, {"id": "direitoshumanos", "name": "Direitos Humanos", "subjects": ["Conceitos Iniciais de Contabilidade"], "count": 0, "explanations": 0}, {"id": "contabilidade", "name": "Contabilidade", "subjects": ["Conceitos Iniciais de Contabilidade"], "count": 50, "explanations": 50}], "cards": [{"id": "card-portugues-0", "disciplineId": "portugues", "subject": "Uso dos pôrques", "question": "Quando se deve utilizar \"por que\" (separado e sem acento)?", "answer": "Em perguntas diretas ou indiretas (equivalendo a \"por qual razão/motivo\") ou como pronome relativo (equivalendo a \"pelo qual\", \"pela qual\").", "explanation": "Exemplo 1: \"Por que você não foi ontem?\" (Por qual razão). Exemplo 2: \"Os caminhos por que passei eram difíceis.\" (pelos quais)."}, {"id": "card-portugues-1", "disciplineId": "portugues", "subject": "Uso dos pôrques", "question": "Em que situação usamos \"por quê\" (separado e com acento)?", "answer": "No final de frases, imediatamente antes de um ponto (final, de interrogação ou de exclamação), ou quando a palavra estiver isolada.", "explanation": "A palavra \"que\" ganha força tônica ao ficar posicionada junto à pontuação final. Exemplo: \"Eles não chegaram ainda. Por quê?\""}, {"id": "card-portugues-2", "disciplineId": "portugues", "subject": "Uso dos pôrques", "question": "Qual é a regra para o uso de \"porque\" (junto e sem acento)?", "answer": "É utilizado em respostas, justificativas e explicações, equivalendo a \"pois\", \"já que\", \"visto que\" ou \"como\".", "explanation": "Trata-se de uma conjunção explicativa ou causal. Exemplo: \"Não fui trabalhar porque estava doente.\""}, {"id": "card-portugues-3", "disciplineId": "portugues", "subject": "Uso dos pôrques", "question": "Como e quando se utiliza \"porquê\" (junto e com acento)?", "answer": "Quando funciona como um substantivo, significando \"o motivo\" ou \"a razão\", vindo acompanhado de artigo, pronome ou numeral.", "explanation": "Pode flexionar no plural (os porquês). Exemplo: \"Não entendi o porquê de tanta confusão.\""}, {"id": "card-portugues-4", "disciplineId": "portugues", "subject": "Uso dos pôrques", "question": "Na frase \"Não sei o ________ de tanta discussão\", qual forma do \"porquê\" deve ser utilizada?", "answer": "Porquê (junto e com acento).", "explanation": "A palavra vem precedida do artigo definido \"o\", atuando como um substantivo (\"o motivo\")."}, {"id": "card-portugues-5", "disciplineId": "portugues", "subject": "Uso dos pôrques", "question": "Na frase \"Você não estudou para a prova. Por ________?\", qual forma completa corretamente a lacuna?", "answer": "Por quê (separado e com acento).", "explanation": "Como a expressão se encontra no final da frase, colada ao ponto de interrogação, o \"que\" torna-se tônico e recebe o acento."}, {"id": "card-direitoadministrativo-0", "disciplineId": "direitoadministrativo", "subject": "Atos Administrativos", "question": "Qual é o conceito de Atos Administrativos?", "answer": "É a declaração do Estado ou de quem o represente, que produz efeitos jurídicos imediatos.", "explanation": "Deve ser editado sob o regime de direito público e sujeito ao controle do Poder Judiciário."}, {"id": "card-direitoadministrativo-1", "disciplineId": "direitoadministrativo", "subject": "Atos Administrativos", "question": "Quais são os 5 atributos/características do ato administrativo (CO-FI-FO-MO-OB)?", "answer": "Competência, Finalidade, Forma, Motivo e Objeto.", "explanation": "Lembramos do macete COFIFOMOOB para guardar os requisitos de validade."}], "migration": {"emptyFiles": ["questoes/portugues/acentuacao.txt", "questoes/portugues/classesgramaticais.txt", "questoes/portugues/colocacaopronominal.txt", "questoes/portugues/pontuacao.txt", "questoes/portugues/sujeito.txt"], "missingFiles": ["questoes/direitoshumanos/conceitos.txt"], "invalidQuestions": []}}
+{
+  "version": 1,
+  "disciplines": [
+    {
+      "id": "portugues",
+      "name": "Língua Portuguesa",
+      "subjects": [
+        "Acentuação Gráfica",
+        "Advérbios",
+        "Classes Gramaticais",
+        "Colocação Pronominal",
+        "Conjunções",
+        "Crase",
+        "Pontuação",
+        "Sujeito e Termos da Oração"
+      ],
+      "count": 90,
+      "explanations": 90
+    },
+    {
+      "id": "matematica",
+      "name": "Matemática",
+      "subjects": [
+        "Equação do 1º Grau",
+        "Porcentagem"
+      ],
+      "count": 60,
+      "explanations": 60
+    },
+    {
+      "id": "informatica",
+      "name": "Informática",
+      "subjects": [
+        "Microsoft Excel",
+        "Google Chrome",
+        "Malwares e Segurança",
+        "Windows 11",
+        "Microsoft Word",
+        "Hardware",
+        "Software",
+        "Linux"
+      ],
+      "count": 777,
+      "explanations": 777
+    },
+    {
+      "id": "direito",
+      "name": "Noções de Direito",
+      "subjects": [
+        "Direitos e Deveres Individuais e Coletivos"
+      ],
+      "count": 159,
+      "explanations": 159
+    },
+    {
+      "id": "direitoadministrativo",
+      "name": "Direito Administrativo",
+      "subjects": [
+        "Organização da Administração Pública"
+      ],
+      "count": 150,
+      "explanations": 50
+    },
+    {
+      "id": "direitoshumanos",
+      "name": "Direitos Humanos",
+      "subjects": [
+        "Conceitos Iniciais de Contabilidade"
+      ],
+      "count": 0,
+      "explanations": 0
+    },
+    {
+      "id": "contabilidade",
+      "name": "Contabilidade",
+      "subjects": [
+        "Conceitos Iniciais de Contabilidade"
+      ],
+      "count": 50,
+      "explanations": 50
+    },
+    {
+      "id": "disc-7379a401-f491-44ca-9249-d76056a8f779",
+      "name": "Direito Penal",
+      "subjects": [],
+      "count": 0,
+      "explanations": 0
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-portugues-0",
+      "disciplineId": "portugues",
+      "subject": "Uso dos pôrques",
+      "question": "Quando se deve utilizar \"por que\" (separado e sem acento)?",
+      "answer": "Em perguntas diretas ou indiretas (equivalendo a \"por qual razão/motivo\") ou como pronome relativo (equivalendo a \"pelo qual\", \"pela qual\").",
+      "explanation": "Exemplo 1: \"Por que você não foi ontem?\" (Por qual razão). Exemplo 2: \"Os caminhos por que passei eram difíceis.\" (pelos quais)."
+    },
+    {
+      "id": "card-portugues-1",
+      "disciplineId": "portugues",
+      "subject": "Uso dos pôrques",
+      "question": "Em que situação usamos \"por quê\" (separado e com acento)?",
+      "answer": "No final de frases, imediatamente antes de um ponto (final, de interrogação ou de exclamação), ou quando a palavra estiver isolada.",
+      "explanation": "A palavra \"que\" ganha força tônica ao ficar posicionada junto à pontuação final. Exemplo: \"Eles não chegaram ainda. Por quê?\""
+    },
+    {
+      "id": "card-portugues-2",
+      "disciplineId": "portugues",
+      "subject": "Uso dos pôrques",
+      "question": "Qual é a regra para o uso de \"porque\" (junto e sem acento)?",
+      "answer": "É utilizado em respostas, justificativas e explicações, equivalendo a \"pois\", \"já que\", \"visto que\" ou \"como\".",
+      "explanation": "Trata-se de uma conjunção explicativa ou causal. Exemplo: \"Não fui trabalhar porque estava doente.\""
+    },
+    {
+      "id": "card-portugues-3",
+      "disciplineId": "portugues",
+      "subject": "Uso dos pôrques",
+      "question": "Como e quando se utiliza \"porquê\" (junto e com acento)?",
+      "answer": "Quando funciona como um substantivo, significando \"o motivo\" ou \"a razão\", vindo acompanhado de artigo, pronome ou numeral.",
+      "explanation": "Pode flexionar no plural (os porquês). Exemplo: \"Não entendi o porquê de tanta confusão.\""
+    },
+    {
+      "id": "card-portugues-4",
+      "disciplineId": "portugues",
+      "subject": "Uso dos pôrques",
+      "question": "Na frase \"Não sei o ________ de tanta discussão\", qual forma do \"porquê\" deve ser utilizada?",
+      "answer": "Porquê (junto e com acento).",
+      "explanation": "A palavra vem precedida do artigo definido \"o\", atuando como um substantivo (\"o motivo\")."
+    },
+    {
+      "id": "card-portugues-5",
+      "disciplineId": "portugues",
+      "subject": "Uso dos pôrques",
+      "question": "Na frase \"Você não estudou para a prova. Por ________?\", qual forma completa corretamente a lacuna?",
+      "answer": "Por quê (separado e com acento).",
+      "explanation": "Como a expressão se encontra no final da frase, colada ao ponto de interrogação, o \"que\" torna-se tônico e recebe o acento."
+    },
+    {
+      "id": "card-direitoadministrativo-0",
+      "disciplineId": "direitoadministrativo",
+      "subject": "Atos Administrativos",
+      "question": "Qual é o conceito de Atos Administrativos?",
+      "answer": "É a declaração do Estado ou de quem o represente, que produz efeitos jurídicos imediatos.",
+      "explanation": "Deve ser editado sob o regime de direito público e sujeito ao controle do Poder Judiciário."
+    },
+    {
+      "id": "card-direitoadministrativo-1",
+      "disciplineId": "direitoadministrativo",
+      "subject": "Atos Administrativos",
+      "question": "Quais são os 5 atributos/características do ato administrativo (CO-FI-FO-MO-OB)?",
+      "answer": "Competência, Finalidade, Forma, Motivo e Objeto.",
+      "explanation": "Lembramos do macete COFIFOMOOB para guardar os requisitos de validade."
+    }
+  ],
+  "migration": {
+    "emptyFiles": [
+      "questoes/portugues/acentuacao.txt",
+      "questoes/portugues/classesgramaticais.txt",
+      "questoes/portugues/colocacaopronominal.txt",
+      "questoes/portugues/pontuacao.txt",
+      "questoes/portugues/sujeito.txt"
+    ],
+    "missingFiles": [
+      "questoes/direitoshumanos/conceitos.txt"
+    ],
+    "invalidQuestions": []
+  }
+}
