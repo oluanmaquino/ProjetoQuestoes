@@ -1,6 +1,6 @@
 # Projeto Questões (PQ)
 
-Plataforma de estudos para concursos: concursos por cargo, prática de questões, simulados com tempo, flashcards e administração de conteúdo. HTML, CSS e JavaScript, compatíveis com GitHub Pages. Desenvolvido por [@luanm.aquino](https://www.instagram.com/luanm.aquino/).
+Plataforma de estudos para concursos: concursos por cargo, prática de questões, simulados com tempo, flashcards e administração de conteúdo. HTML, CSS e JavaScript, compatíveis com GitHub Pages. Operado por [@eduardo_fonseca10](https://www.instagram.com/eduardo_fonseca10/). Desenvolvido por [@luanm.aquino](https://www.instagram.com/luanm.aquino/).
 
 ## Publicar no GitHub Pages
 
@@ -37,14 +37,14 @@ Na última página pode haver menos de 10 questões. Depois de corrigida, a ques
 
 Em **Área do administrador → Concursos e cargos**, crie o concurso (nome, banca, data e formato) e adicione os cargos. Em cada cargo, informe quantas questões de cada disciplina caem na prova e, se quiser, quais assuntos. Sem assunto marcado, a disciplina inteira conta. **Copiar** duplica um cargo para aproveitar a parte comum.
 
-O aluno escolhe o cargo uma vez e passa a ver a contagem de dias, as disciplinas da prova e o simulado na mesma divisão do edital. A mesma questão serve a vários cargos. Concursos ocultos só aparecem para o administrador. "Prefeitura de Exemplo" vem oculta e pode ser excluída.
+O aluno escolhe o cargo uma vez e passa a ver a contagem de dias, as disciplinas da prova e o simulado na mesma divisão do edital. A mesma questão serve a vários cargos. Concursos ocultos só aparecem para o administrador.
 
 ## Simulados
 
 - **Da prova:** segue as quantidades e a duração do cargo escolhido.
 - **Personalizado:** quantidade por disciplina, com filtro de assunto e formato. O filtro de banca aparece quando houver questões com banca informada. Até 200 questões.
 - **Tempo:** opcional. O relógio para em **Pausar e sair**, ao mudar de tela ou ao fechar a página. Ao zerar, o simulado é corrigido.
-- **Nota:** acertos sobre o total de questões. Em branco conta como não acertada.
+- **Nota:** acertos sobre o total de questões. No simulado da prova, cada acerto vale o peso da disciplina no cargo. Em branco conta como não acertada.
 
 A rodada fica salva no navegador e aparece no Início em **Continue de onde parou**. Existe uma rodada em andamento por vez.
 
@@ -54,12 +54,20 @@ Reúne as questões cuja última resposta foi errada. A questão sai da lista qu
 
 ## Cadastrar com IA
 
-1. Escolha cargo, disciplina, assunto, quantidade, formato e dificuldade. Para leis, cole o texto em **Texto de apoio**.
-2. Clique em **Copiar pedido para a IA** e cole na IA de sua preferência.
-3. Cole a resposta inteira e clique em **Conferir questões**. O site separa as válidas, ignora repetidas e aponta problemas.
-4. Em **A revisar**, aprove, edite ou exclua cada uma. Só as aprovadas entram no banco e podem ser publicadas.
+Há dois modos:
 
-A IA pode errar gabarito e legislação: confira antes de aprovar. Essas questões aparecem como **Questão inédita**. As que aguardam revisão ficam somente neste navegador e entram no backup completo.
+- **Extrair de prova:** copia questões de uma prova anterior. Na IA, anexe a prova e o gabarito em PDF junto com o pedido. Banca, ano, concurso e cargo são guardados.
+- **Criar inéditas:** a IA elabora questões a partir do conteúdo do edital para o cargo escolhido. Aparecem como **Questão inédita**.
+
+Passos:
+
+1. Escolha o modo, o cargo e a prova. Assuntos, nível e conteúdo do edital entram sozinhos no pedido.
+2. Clique em **Copiar pedido** e envie na IA.
+3. Cole a resposta inteira e clique em **Conferir e enviar para revisão**.
+4. Se houver erro, use **Copiar pedido de correção**. Se faltar questão, use **Copiar pedido para continuar**. Envie na mesma conversa da IA.
+5. Em **A revisar**, complete assunto ou imagem quando solicitado e aprove cada questão.
+
+A IA pode errar gabarito e legislação: confira antes de aprovar. As questões a revisar ficam somente neste navegador e entram no backup completo.
 
 ## Publicar no site
 
@@ -117,11 +125,13 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 | core.js | Sorteio, nota, leitura da resposta da IA, IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
 | sw.js | Cache da aplicação e dos arquivos de disciplinas para uso offline. |
 | admin-config.json | Configuração do acesso local ao gerenciador, sem senha em texto. |
-| data/manifest.json | Disciplinas, assuntos, contagens, concursos, flashcards e relatório da migração. |
+| data/manifest.json | Disciplinas, assuntos, contagens, concursos, flashcards e controle de limpeza. |
 | data/<disciplina>.json | Questões de cada disciplina, carregadas sob demanda. |
 | .nojekyll | Publicação estática sem processamento Jekyll. |
 | README.md | Instruções de publicação, uso e manutenção. |
 
-## Base migrada
+## Conteúdo inicial
 
-Foram preservadas **1.286 questões válidas e 8 flashcards** da pasta principal do ZIP original. A cópia antiga duplicada foi desconsiderada. Cinco arquivos de Português estavam vazios, e a referência de Direitos Humanos não tinha arquivo. Os nomes dos assuntos foram mantidos para cadastro posterior. O conteúdo e os gabaritos foram preservados, sem revisão pedagógica.
+Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. As questões ainda não foram cadastradas.
+
+O campo `resetId` do manifest limpa, uma única vez, o conteúdo e o histórico guardados em cada navegador. Troque o valor somente se quiser zerar tudo novamente.

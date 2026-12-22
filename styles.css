@@ -20,3 +20,15 @@
 .field,.fieldrow>*{min-width:0}.field select,.field input{width:100%}
 @media(max-width:960px){.hero{flex-direction:column;align-items:flex-start}}
 @media(max-width:720px){.hero{padding:22px 20px}.hero .actions,.hero .btn{width:100%}.resume{flex-wrap:wrap;padding:18px}.resume .btn{width:100%}.contest-grid{grid-template-columns:1fr}.subject-row{flex-wrap:wrap}.subject-row .details{flex-basis:100%}.row-progress{flex:1;width:auto}.sim-row{display:grid;grid-template-columns:1fr auto;gap:10px 14px}.sim-row select{grid-column:1/-1;grid-row:2;width:100%}.sim-total{flex-direction:column;align-items:stretch;text-align:center}.contest-admin .panelhead,.panelhead:has(.actions){flex-wrap:wrap}.study-toolbar.sticky{padding:11px 0}}
+
+/* Concurso de muitos cargos, pesos e créditos */
+.contest-card{margin-bottom:22px}.contest-top{justify-content:flex-start;align-items:center;gap:18px}.contest-top .details,.hero .details,.panelhead .details{flex:1;min-width:0}.contest-card .contest-top p{margin:5px 0 0}.contest-card .countdown{margin-top:7px;font-size:1rem}.contest-logo{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex-shrink:0}.contest-logo.small{width:46px;height:46px;border-radius:8px;padding:3px}
+.role-search{margin:20px 0 4px}.role-search input{width:100%}.role-group{margin-top:22px}.role-group h3{margin-bottom:11px;font-size:.95rem}.role-group h3 small{color:var(--muted);font-weight:400;margin-left:5px}.role-list{grid-template-columns:repeat(auto-fill,minmax(265px,1fr))}.role-option[hidden],.role-group[hidden]{display:none}.no-role{margin-top:20px!important}
+.topics summary{cursor:pointer;color:var(--accent);font-size:.8rem;padding:6px 0}.topics ul{margin:4px 0;padding-left:18px;color:var(--muted);font-size:.85rem;line-height:1.7}.role-line label{flex:1}.pagecredits{flex-wrap:wrap;gap:8px 26px}.pagecredits span{display:flex;align-items:center;gap:7px}.sidefoot .credits{margin-top:16px;gap:4px}
+@media(max-width:720px){.contest-card{padding:18px}.contest-top{align-items:flex-start;gap:14px}.contest-logo{width:66px;height:66px}.role-list{grid-template-columns:1fr}}
+
+/* Cadastro com IA e texto de apoio */
+.format-grid.two{grid-template-columns:1fr 1fr}.format-grid.two .format{padding:16px 12px}.more{margin-bottom:17px}.more summary{cursor:pointer;color:var(--accent);font-size:.85rem;padding:4px 0}.more .inline-status{margin:4px 0 14px}.ai-result .actions{margin-top:14px}.ai-result .actions .btn{margin:0}.support{border:1px solid var(--line);border-radius:8px;background:#22262b;margin:16px 0}.support summary{cursor:pointer;padding:12px 16px;font-size:.85rem;font-weight:600;color:#b8c8a8}.support>div{padding:2px 18px 18px;line-height:1.75;font-size:.95rem;overflow-wrap:anywhere}.draft-fix{margin-top:20px;padding:16px;border:1px solid #6d5a35;border-radius:8px;background:#2d2820}.review-alert{margin-top:12px;font-size:.9rem}
+.grid2>*,.formlayout>*{min-width:0}select{max-width:100%}.more .fieldrow{gap:12px}
+@media(max-width:960px){.grid2,.formlayout{grid-template-columns:minmax(0,1fr)}}
+.format{position:relative}.field .format input{width:1px;height:1px;left:0;top:0}

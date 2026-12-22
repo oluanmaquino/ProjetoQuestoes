@@ -1,7 +1,7 @@
 {
   "version": 1,
   "username": "admin",
-  "salt": "9dff4185efa5341b3590f54114c1cfb8",
+  "salt": "ce32ad1316da6d20ccb87aab7626605a",
   "iterations": 210000,
-  "hash": "37445704c54c9ccc8dbb8254492625444a684e9426ce3d589acc1f959093f381"
+  "hash": "b69fed323ddf94cd1b09f8668cc8d4a95d93b6b69649e769ce25f761081eab71"
 }
