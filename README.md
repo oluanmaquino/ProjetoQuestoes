@@ -1,10 +1,10 @@
 # Projeto Questões (PQ)
 
-Plataforma de estudos para concursos: prática de questões, simulados, flashcards e gerenciador de conteúdo. HTML, CSS e JavaScript, compatíveis com GitHub Pages. Desenvolvido por [@luanm.aquino](https://www.instagram.com/luanm.aquino/).
+Plataforma de estudos para concursos: concursos por cargo, prática de questões, simulados com tempo, flashcards e administração de conteúdo. HTML, CSS e JavaScript, compatíveis com GitHub Pages. Desenvolvido por [@luanm.aquino](https://www.instagram.com/luanm.aquino/).
 
 ## Publicar no GitHub Pages
 
-1. Extraia o ZIP Projeto-Questoes-GitHub.zip.
+1. Extraia o ZIP.
 2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
 3. No repositório, abra Settings → Pages.
 4. Em Build and deployment, selecione Deploy from a branch. Selecione a branch main e a pasta /(root), depois Save.
@@ -12,15 +12,15 @@ Plataforma de estudos para concursos: prática de questões, simulados, flashcar
 
 Todos os caminhos são relativos, inclusive dados, imagens e service worker; funcionam em um domínio próprio ou no endereço usuario.github.io/repositorio/. O arquivo .nojekyll desativa o processamento de Jekyll. A pasta data precisa acompanhar o index.html. Nenhum pacote precisa ser instalado para hospedar o site.
 
-## Gerenciar conteúdo: usuário e senha
+## Área do administrador: usuário e senha
 
-Clique em **Gerenciar conteúdo**. Use o usuário e a senha fornecidos na conversa da entrega. Por privacidade, a senha em texto não acompanha os arquivos que serão publicados. O usuário inicial é **admin**.
+Clique em **Área do administrador**. Use o usuário e a senha fornecidos na conversa da entrega. Por privacidade, a senha em texto não acompanha os arquivos que serão publicados. O usuário inicial é **admin**.
 
 Os botões de cadastro, edição, exclusão, disciplinas, importação, exportação e administração de flashcards ficam ocultos ou bloqueados na interface antes do login. URLs diretas de telas administrativas também levam ao formulário de acesso. A sessão termina ao sair ou recarregar a página.
 
 **Limite importante:** GitHub Pages oferece hospedagem estática. Esta verificação de usuário e senha é um bloqueio da interface feito no navegador, e pode ser contornado por alguém com conhecimento técnico. Não é autenticação de servidor, não mantém código ou banco de questões em segredo e não autoriza escritas remotas. Para autenticação real, será necessário integrar um serviço externo que valide a sessão e as permissões no servidor. Não coloque dados confidenciais no banco publicado.
 
-O arquivo admin-config.json guarda usuário, salt aleatório, número de iterações e hash PBKDF2-SHA256; não guarda a senha em texto. Em **Alterar acesso**, informe a senha atual e a nova senha. Essa mudança vale no navegador em uso. Para aplicá-la na publicação, clique em **Importar / exportar → Site completo (.zip)** e substitua os arquivos no GitHub. O admin-config.json exportado contém a configuração atualizada.
+O arquivo admin-config.json guarda usuário, salt aleatório, número de iterações e hash PBKDF2-SHA256; não guarda a senha em texto. Em **Alterar acesso**, informe a senha atual e a nova senha. Essa mudança vale no navegador em uso. Para aplicá-la na publicação, clique em **Importar e backup → Site completo (.zip)** e substitua os arquivos no GitHub. O admin-config.json exportado contém a configuração atualizada.
 
 ## Praticar questões
 
@@ -33,19 +33,49 @@ O arquivo admin-config.json guarda usuário, salt aleatório, número de iteraç
 
 Na última página pode haver menos de 10 questões. Depois de corrigida, a questão não aceita troca de resposta ou novos cortes. A explicação aparece após a confirmação.
 
+## Concursos e cargos
+
+Em **Área do administrador → Concursos e cargos**, crie o concurso (nome, banca, data e formato) e adicione os cargos. Em cada cargo, informe quantas questões de cada disciplina caem na prova e, se quiser, quais assuntos. Sem assunto marcado, a disciplina inteira conta. **Copiar** duplica um cargo para aproveitar a parte comum.
+
+O aluno escolhe o cargo uma vez e passa a ver a contagem de dias, as disciplinas da prova e o simulado na mesma divisão do edital. A mesma questão serve a vários cargos. Concursos ocultos só aparecem para o administrador. "Prefeitura de Exemplo" vem oculta e pode ser excluída.
+
 ## Simulados
 
-Selecione disciplinas, formato e quantidade (1 a 200). As questões são sorteadas sem repetição e também aparecem em páginas de 10. A tesoura e a seleção são independentes em cada questão. O resultado e as explicações aparecem ao finalizar. Questões não respondidas são indicadas separadamente. Cada resposta entra uma única vez no histórico.
+- **Da prova:** segue as quantidades e a duração do cargo escolhido.
+- **Personalizado:** quantidade por disciplina, com filtro de assunto e formato. O filtro de banca aparece quando houver questões com banca informada. Até 200 questões.
+- **Tempo:** opcional. O relógio para em **Pausar e sair**, ao mudar de tela ou ao fechar a página. Ao zerar, o simulado é corrigido.
+- **Nota:** acertos sobre o total de questões. Em branco conta como não acertada.
+
+A rodada fica salva no navegador e aparece no Início em **Continue de onde parou**. Existe uma rodada em andamento por vez.
+
+## Meus erros
+
+Reúne as questões cuja última resposta foi errada. A questão sai da lista quando é acertada.
+
+## Cadastrar com IA
+
+1. Escolha cargo, disciplina, assunto, quantidade, formato e dificuldade. Para leis, cole o texto em **Texto de apoio**.
+2. Clique em **Copiar pedido para a IA** e cole na IA de sua preferência.
+3. Cole a resposta inteira e clique em **Conferir questões**. O site separa as válidas, ignora repetidas e aponta problemas.
+4. Em **A revisar**, aprove, edite ou exclua cada uma. Só as aprovadas entram no banco e podem ser publicadas.
+
+A IA pode errar gabarito e legislação: confira antes de aprovar. Essas questões aparecem como **Questão inédita**. As que aguardam revisão ficam somente neste navegador e entram no backup completo.
+
+## Publicar no site
+
+**Área do administrador → Publicar no site** envia disciplinas, questões, concursos, flashcards e o acesso do administrador para o repositório. É preciso uma chave do GitHub (fine-grained token) limitada ao repositório, com **Contents: Read and write**. O passo a passo está na própria tela. A chave não entra no site nem no backup.
+
+Os arquivos precisam estar na raiz do repositório. Se outro navegador tiver publicado antes, o site avisa antes de substituir.
 
 ## Dados locais e publicação
 
-Questões cadastradas, alterações, flashcards e histórico são guardados no IndexedDB deste navegador. Não existe sincronização automática entre computadores nem gravação no repositório do GitHub. Limpar os dados do navegador apaga suas alterações locais. **Exporte um backup regularmente.**
+Questões cadastradas, alterações, flashcards e histórico são guardados no IndexedDB deste navegador. Histórico e rodadas não são sincronizados entre aparelhos. O conteúdo só chega ao site quando você publica. Limpar os dados do navegador apaga suas alterações locais. **Exporte um backup regularmente.**
 
-Para distribuir uma atualização: entre no gerenciador, faça as alterações, exporte o site completo e substitua os arquivos publicados. O backup inclui o histórico; a distribuição do site inclui questões e cartões, sem histórico pessoal. O backup de conteúdo não altera a senha do gerenciador.
+Para atualizar o site, use **Publicar no site** ou exporte o site completo e substitua os arquivos. O backup inclui o histórico; a distribuição do site inclui questões e cartões, sem histórico pessoal. O backup de conteúdo não altera a senha do gerenciador.
 
 ## Offline
 
-No gerenciador, abra Importar / exportar e baixe **Gerenciador offline (.html)**. O arquivo contém a base atual, imagens, flashcards e a configuração de acesso. Pode ser aberto no navegador sem servidor nem internet. Não abra o index.html do pacote de publicação diretamente pelo explorador de arquivos: seus módulos e arquivos JSON precisam ser servidos por HTTP/HTTPS. Para usar sem servidor, escolha o HTML offline gerado.
+No gerenciador, abra Importar e backup e baixe **Gerenciador offline (.html)**. O arquivo contém a base atual, imagens, flashcards e a configuração de acesso. Pode ser aberto no navegador sem servidor nem internet. Não abra o index.html do pacote de publicação diretamente pelo explorador de arquivos: seus módulos e arquivos JSON precisam ser servidos por HTTP/HTTPS. Para usar sem servidor, escolha o HTML offline gerado.
 
 O site hospedado também mantém cache dos recursos para uso offline após o primeiro acesso completo, quando o navegador permite service workers. Novos cadastros continuam no navegador: use o backup para transferi-los.
 
@@ -84,10 +114,10 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 | index.html | Estrutura, idioma, título, favicon PQ e carregamento dos recursos. |
 | styles.css | Tema escuro, painéis, formulários, questões, tesoura, login e responsividade. |
 | app.js | Navegação, login local, gerenciador, estudo, paginação, cortes, simulados e exportações. |
-| core.js | IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
+| core.js | Sorteio, nota, leitura da resposta da IA, IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
 | sw.js | Cache da aplicação e dos arquivos de disciplinas para uso offline. |
 | admin-config.json | Configuração do acesso local ao gerenciador, sem senha em texto. |
-| data/manifest.json | Disciplinas, assuntos, contagens, flashcards e relatório da migração. |
+| data/manifest.json | Disciplinas, assuntos, contagens, concursos, flashcards e relatório da migração. |
 | data/<disciplina>.json | Questões de cada disciplina, carregadas sob demanda. |
 | .nojekyll | Publicação estática sem processamento Jekyll. |
 | README.md | Instruções de publicação, uso e manutenção. |

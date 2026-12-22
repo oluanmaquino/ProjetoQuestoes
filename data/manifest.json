@@ -165,5 +165,73 @@
       "questoes/direitoshumanos/conceitos.txt"
     ],
     "invalidQuestions": []
-  }
+  },
+  "revision": "2026-12-22T12:00:00.000Z",
+  "contests": [
+    {
+      "id": "conc-exemplo",
+      "name": "Prefeitura de Exemplo",
+      "board": "",
+      "examDate": "",
+      "format": "",
+      "visible": false,
+      "roles": [
+        {
+          "id": "cargo-exemplo-1",
+          "name": "Assistente Administrativo",
+          "level": "Médio",
+          "minutes": 180,
+          "blocks": [
+            {
+              "disciplineId": "portugues",
+              "count": 10,
+              "subjects": []
+            },
+            {
+              "disciplineId": "matematica",
+              "count": 5,
+              "subjects": []
+            },
+            {
+              "disciplineId": "informatica",
+              "count": 10,
+              "subjects": [
+                "Microsoft Excel",
+                "Microsoft Word",
+                "Windows 11"
+              ]
+            },
+            {
+              "disciplineId": "direitoadministrativo",
+              "count": 5,
+              "subjects": []
+            }
+          ]
+        },
+        {
+          "id": "cargo-exemplo-2",
+          "name": "Técnico em Contabilidade",
+          "level": "Técnico",
+          "minutes": 180,
+          "blocks": [
+            {
+              "disciplineId": "portugues",
+              "count": 10,
+              "subjects": []
+            },
+            {
+              "disciplineId": "informatica",
+              "count": 5,
+              "subjects": []
+            },
+            {
+              "disciplineId": "contabilidade",
+              "count": 15,
+              "subjects": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
