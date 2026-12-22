@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "2026-12-22T15:56:19.000Z",
+ "revision": "2026-12-22T16:14:04.000Z",
  "resetId": "patis-20261222b",
  "disciplines": [
   {
@@ -264,8 +264,8 @@
     "Pesquisa de dados e alocação",
     "Linguagem de programação"
    ],
-   "count": 32,
-   "explanations": 0
+   "count": 103,
+   "explanations": 71
   },
   {
    "id": "esp-administrador",
@@ -293,8 +293,8 @@
     "Direito Penal",
     "Direito Tributário"
    ],
-   "count": 33,
-   "explanations": 0
+   "count": 101,
+   "explanations": 68
   },
   {
    "id": "esp-assistente-social",
@@ -318,8 +318,8 @@
     "Sistema Único de Saúde (SUS)",
     "Estatutos: Idoso, ECA, Juventude e Igualdade Racial"
    ],
-   "count": 43,
-   "explanations": 0
+   "count": 103,
+   "explanations": 60
   },
   {
    "id": "esp-biomedico",
@@ -340,8 +340,8 @@
     "PGRSS e regulamento de laboratórios clínicos",
     "Legislação do Conselho de Biomedicina"
    ],
-   "count": 33,
-   "explanations": 0
+   "count": 103,
+   "explanations": 70
   },
   {
    "id": "esp-cirurgiao-dentista",
@@ -396,8 +396,8 @@
     "Organização de eventos esportivos e de lazer",
     "Ginástica laboral"
    ],
-   "count": 45,
-   "explanations": 0
+   "count": 100,
+   "explanations": 55
   },
   {
    "id": "esp-enfermeiro",
@@ -449,8 +449,8 @@
     "Estruturas de Concreto Armado e Metálicas",
     "Teoria das Estruturas"
    ],
-   "count": 30,
-   "explanations": 0
+   "count": 101,
+   "explanations": 71
   },
   {
    "id": "esp-especialista-em-educacao-basica",
@@ -551,8 +551,8 @@
     "Tecnologia assistiva e comunicação alternativa",
     "Saúde coletiva, SUS e gestão em saúde"
    ],
-   "count": 45,
-   "explanations": 0
+   "count": 105,
+   "explanations": 60
   },
   {
    "id": "esp-medico-clinico-geral-e-esf",
@@ -580,8 +580,8 @@
     "Autismo, déficit de atenção e hiperatividade",
     "Urgências clínicas"
    ],
-   "count": 40,
-   "explanations": 0
+   "count": 101,
+   "explanations": 61
   },
   {
    "id": "esp-medico-veterinario",
@@ -604,8 +604,8 @@
     "Inspeção de aves, ovos, pescado e mel",
     "Defesa sanitária animal e produtos veterinários"
    ],
-   "count": 24,
-   "explanations": 0
+   "count": 104,
+   "explanations": 80
   },
   {
    "id": "esp-nutricionista",
@@ -630,8 +630,8 @@
     "Educação alimentar e nutricional",
     "Avaliação do estado nutricional e assistência ambulatorial"
    ],
-   "count": 45,
-   "explanations": 0
+   "count": 101,
+   "explanations": 56
   },
   {
    "id": "esp-orientador-educacional",
@@ -669,8 +669,8 @@
     "Desigualdade e exclusão social",
     "Psicologia Clínica"
    ],
-   "count": 39,
-   "explanations": 0
+   "count": 102,
+   "explanations": 63
   }
  ],
  "cards": [],
