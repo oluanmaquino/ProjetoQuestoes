@@ -166,7 +166,7 @@
     ],
     "invalidQuestions": []
   },
-  "revision": "2026-12-22T12:16:13.578Z",
+  "revision": "2026-12-22T12:19:27.002Z",
   "contests": [
     {
       "id": "conc-72629fe3-4aee-4810-8928-757320887dd0",
@@ -175,7 +175,31 @@
       "examDate": "2027-01-31",
       "format": "5",
       "visible": true,
-      "roles": []
+      "roles": [
+        {
+          "id": "cargo-908e1e45-14a5-4246-b271-f2f95bd8ff78",
+          "name": "Técnico em Informática",
+          "level": "Técnico",
+          "minutes": 0,
+          "blocks": [
+            {
+              "disciplineId": "portugues",
+              "count": 10,
+              "subjects": []
+            },
+            {
+              "disciplineId": "matematica",
+              "count": 10,
+              "subjects": []
+            },
+            {
+              "disciplineId": "informatica",
+              "count": 10,
+              "subjects": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }
