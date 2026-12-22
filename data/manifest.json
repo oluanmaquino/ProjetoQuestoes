@@ -12,10 +12,20 @@
         "Conjunções",
         "Crase",
         "Pontuação",
-        "Sujeito e Termos da Oração"
+        "Sujeito e Termos da Oração",
+        "Interpretação de texto",
+        "Pronomes e coesão textual",
+        "Morfologia e classes de palavras",
+        "Verbos",
+        "Figuras de linguagem e recursos expressivos",
+        "Semântica",
+        "Interpretação e gramática",
+        "Tipologia e gênero textual",
+        "Ortografia e acentuação",
+        "Variação linguística"
       ],
-      "count": 90,
-      "explanations": 90
+      "count": 165,
+      "explanations": 165
     },
     {
       "id": "matematica",
@@ -166,7 +176,7 @@
     ],
     "invalidQuestions": []
   },
-  "revision": "2026-12-22T12:19:27.002Z",
+  "revision": "2026-12-22T13:06:29.339Z",
   "contests": [
     {
       "id": "conc-72629fe3-4aee-4810-8928-757320887dd0",
