@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "2026-12-22T14:44:08.000Z",
+ "revision": "2026-12-22T15:56:19.000Z",
  "resetId": "patis-20261222b",
  "disciplines": [
   {
@@ -81,8 +81,8 @@
     "Medidas de comprimento e de tempo",
     "Formas geométricas: triângulos, retângulos e círculos"
    ],
-   "count": 129,
-   "explanations": 129
+   "count": 362,
+   "explanations": 362
   },
   {
    "id": "informatica",
@@ -94,7 +94,7 @@
     "Correio eletrônico e redes sociais",
     "Segurança e proteção de computador"
    ],
-   "count": 100,
+   "count": 105,
    "explanations": 100
   },
   {
@@ -107,8 +107,8 @@
     "Cultura e sociedade brasileira",
     "Meio ambiente"
    ],
-   "count": 10,
-   "explanations": 10
+   "count": 100,
+   "explanations": 71
   },
   {
    "id": "conhecimentos-didaticos",
@@ -145,8 +145,8 @@
     "Rotinas Administrativas Escolares",
     "Apoio Pedagógico e Organização Escolar"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 102,
+   "explanations": 83
   },
   {
    "id": "esp-fiscal-de-obras",
@@ -158,8 +158,8 @@
     "Normas Técnicas e Segurança",
     "Administração Pública"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 104,
+   "explanations": 104
   },
   {
    "id": "esp-tecnico-em-contabilidade",
@@ -172,8 +172,8 @@
     "Legislação aplicada ao setor público",
     "Gestão Organizacional no Setor Público e ética"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 101,
+   "explanations": 67
   },
   {
    "id": "esp-tecnico-em-edificacoes",
@@ -186,8 +186,8 @@
     "Normas Técnicas e Segurança",
     "Informática Aplicada"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 102,
+   "explanations": 94
   },
   {
    "id": "esp-tecnico-em-enfermagem",
@@ -216,8 +216,8 @@
     "Pré-natal, parto e puerpério",
     "Oncologia"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 109,
+   "explanations": 74
   },
   {
    "id": "esp-tecnico-em-saude-bucal",
@@ -241,8 +241,8 @@
     "Saúde bucal da gestante e do bebê",
     "Políticas nacionais, princípios e legislação do SUS"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 101,
+   "explanations": 73
   },
   {
    "id": "esp-tecnico-em-informatica",
@@ -264,7 +264,7 @@
     "Pesquisa de dados e alocação",
     "Linguagem de programação"
    ],
-   "count": 0,
+   "count": 32,
    "explanations": 0
   },
   {
@@ -279,8 +279,8 @@
     "Gestão de materiais e patrimônio",
     "Gestão da qualidade"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 103,
+   "explanations": 88
   },
   {
    "id": "esp-advogado",
@@ -293,7 +293,7 @@
     "Direito Penal",
     "Direito Tributário"
    ],
-   "count": 0,
+   "count": 33,
    "explanations": 0
   },
   {
@@ -318,7 +318,7 @@
     "Sistema Único de Saúde (SUS)",
     "Estatutos: Idoso, ECA, Juventude e Igualdade Racial"
    ],
-   "count": 0,
+   "count": 43,
    "explanations": 0
   },
   {
@@ -340,7 +340,7 @@
     "PGRSS e regulamento de laboratórios clínicos",
     "Legislação do Conselho de Biomedicina"
    ],
-   "count": 0,
+   "count": 33,
    "explanations": 0
   },
   {
@@ -363,8 +363,8 @@
     "Oclusão e ajuste oclusal",
     "Legislação do SUS"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 109,
+   "explanations": 55
   },
   {
    "id": "esp-contador",
@@ -378,8 +378,8 @@
     "Gestão Educacional Municipal",
     "Gestão dos Recursos da Saúde"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 108,
+   "explanations": 66
   },
   {
    "id": "esp-educador-fisico",
@@ -396,7 +396,7 @@
     "Organização de eventos esportivos e de lazer",
     "Ginástica laboral"
    ],
-   "count": 0,
+   "count": 45,
    "explanations": 0
   },
   {
@@ -429,8 +429,8 @@
     "Política Nacional de Humanização e Previne Brasil",
     "Ações de enfermagem na Atenção Básica"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 122,
+   "explanations": 73
   },
   {
    "id": "esp-engenheiro-civil",
@@ -449,7 +449,7 @@
     "Estruturas de Concreto Armado e Metálicas",
     "Teoria das Estruturas"
    ],
-   "count": 0,
+   "count": 30,
    "explanations": 0
   },
   {
@@ -475,8 +475,8 @@
     "Projeto Político-Pedagógico",
     "Conhecimentos pedagógicos"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 101,
+   "explanations": 81
   },
   {
    "id": "esp-farmaceutico",
@@ -499,8 +499,8 @@
     "Sistema Único de Saúde e humanização",
     "PGRSS e regulamento de laboratórios clínicos"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 101,
+   "explanations": 67
   },
   {
    "id": "esp-fisioterapeuta",
@@ -523,8 +523,8 @@
     "Reabilitação do paciente amputado e politraumatizado",
     "Recursos terapêuticos"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 101,
+   "explanations": 68
   },
   {
    "id": "esp-fonoaudiologo",
@@ -551,7 +551,7 @@
     "Tecnologia assistiva e comunicação alternativa",
     "Saúde coletiva, SUS e gestão em saúde"
    ],
-   "count": 0,
+   "count": 45,
    "explanations": 0
   },
   {
@@ -580,7 +580,7 @@
     "Autismo, déficit de atenção e hiperatividade",
     "Urgências clínicas"
    ],
-   "count": 0,
+   "count": 40,
    "explanations": 0
   },
   {
@@ -604,7 +604,7 @@
     "Inspeção de aves, ovos, pescado e mel",
     "Defesa sanitária animal e produtos veterinários"
    ],
-   "count": 0,
+   "count": 24,
    "explanations": 0
   },
   {
@@ -630,7 +630,7 @@
     "Educação alimentar e nutricional",
     "Avaliação do estado nutricional e assistência ambulatorial"
    ],
-   "count": 0,
+   "count": 45,
    "explanations": 0
   },
   {
@@ -643,8 +643,8 @@
     "Gestão Escolar e Políticas Públicas",
     "Documentação e Registros Escolares"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 103,
+   "explanations": 90
   },
   {
    "id": "esp-psicologo-area-social-e-saude",
@@ -669,7 +669,7 @@
     "Desigualdade e exclusão social",
     "Psicologia Clínica"
    ],
-   "count": 0,
+   "count": 39,
    "explanations": 0
   }
  ],
