@@ -243,7 +243,7 @@ export function continuePrompt(g,last){
 // Limpa do navegador o conteúdo que já foi publicado em uma versão mais nova.
 export async function dropLocalContent(){
   const keys=await new Promise((resolve,reject)=>{const r=db.transaction('state').objectStore('state').getAllKeys();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
-  const remove=keys.filter(k=>k==='catalog'||k==='cards'||k==='contests'||String(k).startsWith('questions:'));
+  const remove=keys.filter(k=>k==='catalog'||k==='cards'||k==='contests'||k==='feedback'||String(k).startsWith('questions:'));
   return new Promise((resolve,reject)=>{const t=db.transaction('state','readwrite');for(const k of remove)t.objectStore('state').delete(k);t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)});
 }
 
@@ -252,4 +252,18 @@ export async function applyReset(id){
   if(!id||await get('resetId')===id)return false;
   await new Promise((resolve,reject)=>{const t=db.transaction('state','readwrite'),store=t.objectStore('state'),r=store.getAllKeys();r.onsuccess=()=>{for(const k of r.result)if(k!=='github')store.delete(k);store.put(id,'resetId')};t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)});
   return true;
+}
+
+// ---------- Feedback pelo Google Forms ----------
+// Lê o link preenchido e descobre qual campo recebe cada informação.
+export function parseFeedbackLink(text){
+  let u;try{u=new URL(text.trim())}catch{throw Error('Cole o link completo, começando com https://.')}
+  if(u.hostname==='forms.gle')throw Error('Este é o link curto. Use o link gerado em Preencher formulário automaticamente.');
+  const id=/^\/forms\/(?:u\/\d+\/)?d\/e\/([\w-]+)\/viewform$/.exec(u.pathname)?.[1];
+  if(u.protocol!=='https:'||u.hostname!=='docs.google.com'||!id)throw Error('Este não é um link preenchido do Google Forms. Siga os passos ao lado.');
+  const words={NOME:'name',TIPO:'type',NOTA:'rating',MENSAGEM:'message',QUESTAO:'question',DETALHES:'details'},entries={};
+  for(const [k,v] of u.searchParams){const w=words[v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase()];if(w&&/^entry\.\d+$/.test(k))entries[w]=k}
+  const missing=Object.entries(words).filter(([,w])=>!entries[w]).map(([k])=>k);
+  if(missing.length)throw Error('Faltou responder no formulário: '+missing.join(', ')+'.');
+  return {url:`https://docs.google.com/forms/d/e/${id}/formResponse`,entries};
 }

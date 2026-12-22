@@ -52,12 +52,18 @@ A rodada fica salva no navegador e aparece no Início em **Continue de onde paro
 
 Reúne as questões cuja última resposta foi errada. A questão sai da lista quando é acertada.
 
+## Aviso de IA e feedback
+
+O Início avisa que parte do conteúdo foi gerada por IA, e cada questão de IA leva um selo. O aluno informa o nome e envia nota, sugestão ou aviso de erro em uma questão sem sair do site. O nome fica lembrado no navegador dele.
+
+Em **Área do administrador → Feedback dos alunos**, siga os passos para ligar um formulário do Google Forms. Sem formulário, o aluno copia a mensagem e envia pelo Instagram.
+
 ## Cadastrar com IA
 
 Há dois modos:
 
 - **Extrair de prova:** copia questões de uma prova anterior. Na IA, anexe a prova e o gabarito em PDF junto com o pedido. Banca, ano, concurso e cargo são guardados.
-- **Criar inéditas:** a IA elabora questões a partir do conteúdo do edital para o cargo escolhido. Aparecem como **Questão inédita**.
+- **Criar inéditas:** a IA elabora questões a partir do conteúdo do edital para o cargo escolhido. Aparecem com o selo **Gerada por IA. Pode conter erros.**
 
 Passos:
 
