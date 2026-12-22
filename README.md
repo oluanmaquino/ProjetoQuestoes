@@ -132,6 +132,6 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 
 ## Conteúdo inicial
 
-Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. As questões ainda não foram cadastradas.
+Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. O banco inicial reúne questões de provas da COTEC (com a origem indicada) e questões inéditas. Faltam as de Conhecimentos Específicos.
 
 O campo `resetId` do manifest limpa, uma única vez, o conteúdo e o histórico guardados em cada navegador. Troque o valor somente se quiser zerar tudo novamente.

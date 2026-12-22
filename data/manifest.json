@@ -1,7 +1,7 @@
 {
  "version": 1,
- "revision": "2026-12-22T13:49:06.000Z",
- "resetId": "patis-20261222",
+ "revision": "2026-12-22T14:44:08.000Z",
+ "resetId": "patis-20261222b",
  "disciplines": [
   {
    "id": "portugues",
@@ -30,8 +30,8 @@
     "Conjugação verbal: presente, passado e futuro",
     "Formas nominais do verbo"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 149,
+   "explanations": 149
   },
   {
    "id": "matematica",
@@ -81,8 +81,8 @@
     "Medidas de comprimento e de tempo",
     "Formas geométricas: triângulos, retângulos e círculos"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 129,
+   "explanations": 129
   },
   {
    "id": "informatica",
@@ -94,8 +94,8 @@
     "Correio eletrônico e redes sociais",
     "Segurança e proteção de computador"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 100,
+   "explanations": 100
   },
   {
    "id": "conhecimentos-gerais",
@@ -107,8 +107,8 @@
     "Cultura e sociedade brasileira",
     "Meio ambiente"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 10,
+   "explanations": 10
   },
   {
    "id": "conhecimentos-didaticos",
@@ -133,8 +133,8 @@
     "Temas contemporâneos e transversais",
     "Legislação e normas educacionais"
    ],
-   "count": 0,
-   "explanations": 0
+   "count": 100,
+   "explanations": 100
   },
   {
    "id": "esp-assistente-tecnico-educacional",
