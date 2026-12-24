@@ -74,11 +74,71 @@ export function formatClock(seconds){
   return (h?h+':':'')+pad(Math.floor(s%3600/60))+':'+pad(s%60);
 }
 
-// Última resposta de cada questão: se foi errada, ela está em "Meus erros".
+// Última resposta de cada questão: se foi errada, ela está "a superar" no caderno de erros.
 export function wrongIds(history){
   const last=new Map();
   for(const h of history)if(h.questionId)last.set(h.questionId,h.correct);
   return new Set([...last].filter(([,ok])=>!ok).map(([id])=>id));
+}
+
+// ---------- Caderno de erros, desempenho e progresso ----------
+// Toda questão errada alguma vez fica no caderno. Está superada quando a última resposta foi certa.
+export function mistakeBook(history){
+  const book=new Map();
+  for(const h of history){
+    if(!h.questionId)continue;
+    const e=book.get(h.questionId)??{wrong:0,right:0,selected:null,date:'',mastered:false};
+    if(h.correct){e.right++;e.mastered=true}else{e.wrong++;e.mastered=false;e.selected=Number.isInteger(h.selected)?h.selected:null;e.date=h.date}
+    book.set(h.questionId,e);
+  }
+  return new Map([...book].filter(([,e])=>e.wrong));
+}
+
+// Soma acertos e erros por chave. As porcentagens sempre fecham em 100.
+export function tally(rows,key){
+  const map=new Map();
+  for(const h of rows){const k=key(h),t=map.get(k)??{key:k,right:0,wrong:0};h.correct?t.right++:t.wrong++;map.set(k,t)}
+  return [...map.values()].map(t=>({...t,total:t.right+t.wrong,rate:Math.round(t.right/(t.right+t.wrong)*100)}));
+}
+
+// Dias pelo calendário local, sem erro de fuso ou horário de verão.
+export function dayKey(date){const d=new Date(date),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+export const dayNumber=key=>Date.parse(key+'T00:00:00Z')/864e5;
+export const keyOf=n=>new Date(n*864e5).toISOString().slice(0,10);
+export function dailySeries(rows,from,to){
+  const start=dayNumber(from),end=dayNumber(to),span=end-start+1,step=span<=45?1:span<=370?7:30,bars=[],studied=new Set();
+  for(let n=start;n<=end;n+=step)bars.push({from:keyOf(n),to:keyOf(Math.min(end,n+step-1)),right:0,wrong:0});
+  let total=0;
+  for(const h of rows){const n=dayNumber(dayKey(h.date));if(n<start||n>end)continue;studied.add(n);total++;const b=bars[Math.floor((n-start)/step)];h.correct?b.right++:b.wrong++}
+  let streak=0,run=0,last=null;
+  for(const n of [...studied].sort((a,b)=>a-b)){run=n-1===last?run+1:1;last=n;streak=Math.max(streak,run)}
+  return {bars,step,total,studied:studied.size,streak};
+}
+
+export function cleanNotes(value){
+  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Anotações inválidas no arquivo.');
+  const notes={};
+  for(const [id,n] of Object.entries(value))if(id!=='__proto__'&&typeof n?.text==='string'&&Number.isFinite(Date.parse(n.date)))notes[id]={text:n.text.slice(0,2000),date:new Date(n.date).toISOString()};
+  return notes;
+}
+
+export const buildProgress=({history,notes,target,studentName})=>({format:'questoes-progresso',version:1,exportedAt:new Date().toISOString(),history,notes,target,studentName});
+
+// Junta o arquivo com o que já existe: nada é apagado e a mesma resposta não conta duas vezes.
+export function mergeProgress(current,file){
+  if(file?.format!=='questoes-progresso'||file.version!==1||!Array.isArray(file.history))throw Error('Este arquivo não é um progresso do Projeto Questões.');
+  const known=new Set(current.history.map(h=>h.id)),added=[];
+  for(const h of file.history){
+    if(typeof h?.id!=='string'||!h.id||typeof h.correct!=='boolean'||typeof h.disciplineId!=='string'||!Number.isFinite(Date.parse(h.date)))throw Error('O arquivo de progresso está danificado.');
+    if(known.has(h.id))continue;
+    known.add(h.id);
+    added.push({id:h.id,questionId:String(h.questionId??''),disciplineId:h.disciplineId,subject:String(h.subject??''),...(Number.isInteger(h.selected)?{selected:h.selected}:{}),correct:h.correct,date:new Date(h.date).toISOString()});
+  }
+  const history=[...current.history,...added].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)),notes={...current.notes};
+  let changedNotes=0;
+  for(const [id,n] of Object.entries(cleanNotes(file.notes??{})))if(!notes[id]||n.date>notes[id].date){notes[id]=n;changedNotes++}
+  const t=file.target,target=current.target??(typeof t?.contestId==='string'&&typeof t?.roleId==='string'?{contestId:t.contestId,roleId:t.roleId}:null);
+  return {history,notes,target,studentName:current.studentName||(typeof file.studentName==='string'?file.studentName.slice(0,80):''),added:added.length,changedNotes};
 }
 
 // ---------- Leitura da resposta da IA ----------

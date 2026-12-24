@@ -1,6 +1,6 @@
 # Projeto Questões (PQ)
 
-Plataforma de estudos para concursos: concursos por cargo, prática de questões, simulados com tempo, flashcards e administração de conteúdo. HTML, CSS e JavaScript, compatíveis com GitHub Pages. Operado por [@eduardo_fonseca10](https://www.instagram.com/eduardo_fonseca10/). Desenvolvido por [@luanm.aquino](https://www.instagram.com/luanm.aquino/).
+Plataforma de estudos para concursos: concursos por cargo, prática de questões, simulados com tempo, caderno de erros, desempenho por conteúdo e administração de conteúdo. HTML, CSS e JavaScript, compatíveis com GitHub Pages.
 
 ## Publicar no GitHub Pages
 
@@ -41,22 +41,35 @@ O aluno escolhe o cargo uma vez e passa a ver a contagem de dias, as disciplinas
 
 ## Simulados
 
-- **Da prova:** segue as quantidades e a duração do cargo escolhido.
-- **Personalizado:** quantidade por disciplina, com filtro de assunto e formato. O filtro de banca aparece quando houver questões com banca informada. Até 200 questões.
-- **Tempo:** opcional. O relógio para em **Pausar e sair**, ao mudar de tela ou ao fechar a página. Ao zerar, o simulado é corrigido.
-- **Nota:** acertos sobre o total de questões. No simulado da prova, cada acerto vale o peso da disciplina no cargo. Em branco conta como não acertada.
+- **Por cargo:** a tela lista os cargos por escolaridade, com busca. Ao tocar em um cargo, o simulado sorteia as questões das matérias dele, nas quantidades, nos pesos e no tempo cadastrados.
+- **Tempo:** o do cadastro do cargo (180 minutos em Patis, item 5.6.2 do edital). O relógio para em **Pausar e sair**, ao mudar de tela ou ao fechar a página. Ao zerar, o simulado é corrigido.
+- **Nota:** acertos sobre o total de questões. Cada acerto vale o peso da disciplina no cargo. Em branco conta como não acertada.
 
 A rodada fica salva no navegador e aparece no Início em **Continue de onde parou**. Existe uma rodada em andamento por vez.
 
-## Meus erros
+Para treinar uma matéria só, use **Questões**.
 
-Reúne as questões cuja última resposta foi errada. A questão sai da lista quando é acertada.
+## Caderno de erros
+
+Reúne toda questão que o aluno já errou, com a alternativa marcada, a certa, a explicação e um espaço para anotação. Fica em **A superar** enquanto a última resposta for errada e passa para **Superadas** quando é acertada. A aba **Anotadas** reúne toda questão com anotação, mesmo sem erro. O botão **Anotar** aparece em cada questão, na prática, no simulado e no resultado. O gabarito fica escondido enquanto a questão não foi respondida ou está em um simulado em andamento. Dá para filtrar por matéria e conteúdo e refazer. Respostas anteriores a esta versão não guardaram a alternativa marcada.
+
+## Desempenho
+
+Gráfico de acertos e erros, gráfico de questões por dia com botões de intervalo (7, 15, 30 e 90 dias, tudo ou datas escolhidas), resultado por matéria e, dentro dela, por conteúdo, do pior para o melhor. **Onde você mais erra** considera conteúdos com pelo menos 5 respostas. Todas as respostas contam, inclusive as repetidas.
+
+## Levar o progresso para outro aparelho
+
+Em **Desempenho**, **Salvar meu progresso** baixa um arquivo JSON com respostas, caderno de erros, anotações, cargo e nome usado no feedback. No outro aparelho, **Carregar progresso** soma ao que já existe, sem apagar nem contar em dobro. Não é automático e não leva uma rodada em andamento.
+
+## Flashcards
+
+O aluno vê o item como **Em breve**. O administrador continua podendo cadastrar cartões.
 
 ## Aviso de IA e feedback
 
 O Início avisa que parte do conteúdo foi gerada por IA, e cada questão de IA leva um selo. O aluno informa o nome e envia nota, sugestão ou aviso de erro em uma questão sem sair do site. O nome fica lembrado no navegador dele.
 
-Em **Área do administrador → Feedback dos alunos**, siga os passos para ligar um formulário do Google Forms. Sem formulário, o aluno copia a mensagem e envia pelo Instagram.
+Em **Área do administrador → Feedback dos alunos**, siga os passos para ligar um formulário do Google Forms. Sem formulário, o aluno copia a mensagem e envia por conta própria.
 
 ## Cadastrar com IA
 
@@ -83,9 +96,9 @@ Os arquivos precisam estar na raiz do repositório. Se outro navegador tiver pub
 
 ## Dados locais e publicação
 
-Questões cadastradas, alterações, flashcards e histórico são guardados no IndexedDB deste navegador. Histórico e rodadas não são sincronizados entre aparelhos. O conteúdo só chega ao site quando você publica. Limpar os dados do navegador apaga suas alterações locais. **Exporte um backup regularmente.**
+Questões cadastradas, alterações, flashcards e histórico são guardados no IndexedDB deste navegador. Histórico e anotações só passam para outro aparelho pelo arquivo de progresso. O conteúdo só chega ao site quando você publica. Limpar os dados do navegador apaga suas alterações locais. **Exporte um backup regularmente.**
 
-Para atualizar o site, use **Publicar no site** ou exporte o site completo e substitua os arquivos. O backup inclui o histórico; a distribuição do site inclui questões e cartões, sem histórico pessoal. O backup de conteúdo não altera a senha do gerenciador.
+Para atualizar o site, use **Publicar no site** ou exporte o site completo e substitua os arquivos. O backup inclui o histórico e as anotações; a distribuição do site inclui questões e cartões, sem histórico pessoal. O backup de conteúdo não altera a senha do gerenciador.
 
 ## Offline
 
@@ -138,6 +151,6 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 
 ## Conteúdo inicial
 
-Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. O banco inicial reúne questões de provas da COTEC (com a origem indicada) e questões inéditas. Faltam as de Conhecimentos Específicos.
+Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. O banco inicial reúne questões de provas da COTEC (com a origem indicada) e questões inéditas geradas por IA.
 
 O campo `resetId` do manifest limpa, uma única vez, o conteúdo e o histórico guardados em cada navegador. Troque o valor somente se quiser zerar tudo novamente.
