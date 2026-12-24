@@ -22,16 +22,18 @@ Os botões de cadastro, edição, exclusão, disciplinas, importação, exporta�
 
 O arquivo admin-config.json guarda usuário, salt aleatório, número de iterações e hash PBKDF2-SHA256; não guarda a senha em texto. Em **Alterar acesso**, informe a senha atual e a nova senha. Essa mudança vale no navegador em uso. Para aplicá-la na publicação, clique em **Importar e backup → Site completo (.zip)** e substitua os arquivos no GitHub. O admin-config.json exportado contém a configuração atualizada.
 
-## Praticar questões
+## Início
 
-1. Abra Questões.
-2. Escolha uma disciplina e, se quiser, um assunto.
-3. Inicie a prática. São mostradas **10 questões por página**, sem uma tela individual para cada questão.
-4. Selecione uma alternativa e clique em **Conferir resposta** na própria questão.
-5. Use a tesoura à direita para riscar uma alternativa. Toque novamente para restaurar. Riscar a alternativa selecionada desmarca a resposta.
-6. Navegue entre páginas. As alternativas marcadas, respostas corrigidas e cortes são mantidos durante a rodada. Só respostas confirmadas contam no resultado e no histórico.
+Quem ainda não escolheu o cargo vê a apresentação do concurso e a busca de cargo. Depois disso, o Início mostra os dias até a prova, a meta diária (10, 20, 30 ou 50 questões), a semana, os dias seguidos de estudo e uma sugestão: o conteúdo mais errado do cargo (a partir de 5 respostas e abaixo de 80% de acertos) ou, sem ponto fraco, uma matéria da prova. A meta fica só no aparelho.
 
-Na última página pode haver menos de 10 questões. Depois de corrigida, a questão não aceita troca de resposta ou novos cortes. A explicação aparece após a confirmação.
+## Questões
+
+1. Use a busca por palavra e os filtros: matéria, conteúdo, situação, origem, prova, ano, cargo e explicação. Banca e formato aparecem quando houver mais de um no banco.
+2. São mostradas **10 questões por página**. A lista só muda quando um filtro muda.
+3. Selecione uma alternativa e clique em **Conferir resposta**. A explicação aparece em seguida, e a resposta entra no histórico.
+4. Use a tesoura para riscar uma alternativa. Riscar a alternativa selecionada desmarca a resposta.
+
+Prova e ano existem só nas questões de prova. Os últimos filtros ficam lembrados no navegador. Usar os filtros não encerra um simulado em andamento.
 
 ## Concursos e cargos
 
@@ -65,28 +67,11 @@ Em **Desempenho**, **Salvar meu progresso** baixa um arquivo JSON com respostas,
 
 O aluno vê o item como **Em breve**. O administrador continua podendo cadastrar cartões.
 
-## Aviso de IA e feedback
+## Feedback
 
-O Início avisa que parte do conteúdo foi gerada por IA, e cada questão de IA leva um selo. O aluno informa o nome e envia nota, sugestão ou aviso de erro em uma questão sem sair do site. O nome fica lembrado no navegador dele.
+O aluno informa o nome e envia nota, sugestão ou aviso de erro em uma questão sem sair do site. O nome fica lembrado no navegador dele.
 
 Em **Área do administrador → Feedback dos alunos**, siga os passos para ligar um formulário do Google Forms. Sem formulário, o aluno copia a mensagem e envia por conta própria.
-
-## Cadastrar com IA
-
-Há dois modos:
-
-- **Extrair de prova:** copia questões de uma prova anterior. Na IA, anexe a prova e o gabarito em PDF junto com o pedido. Banca, ano, concurso e cargo são guardados.
-- **Criar inéditas:** a IA elabora questões a partir do conteúdo do edital para o cargo escolhido. Aparecem com o selo **Gerada por IA. Pode conter erros.**
-
-Passos:
-
-1. Escolha o modo, o cargo e a prova. Assuntos, nível e conteúdo do edital entram sozinhos no pedido.
-2. Clique em **Copiar pedido** e envie na IA.
-3. Cole a resposta inteira e clique em **Conferir e enviar para revisão**.
-4. Se houver erro, use **Copiar pedido de correção**. Se faltar questão, use **Copiar pedido para continuar**. Envie na mesma conversa da IA.
-5. Em **A revisar**, complete assunto ou imagem quando solicitado e aprove cada questão.
-
-A IA pode errar gabarito e legislação: confira antes de aprovar. As questões a revisar ficam somente neste navegador e entram no backup completo.
 
 ## Publicar no site
 
@@ -141,7 +126,7 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 | index.html | Estrutura, idioma, título, favicon PQ e carregamento dos recursos. |
 | styles.css | Tema escuro, painéis, formulários, questões, tesoura, login e responsividade. |
 | app.js | Navegação, login local, gerenciador, estudo, paginação, cortes, simulados e exportações. |
-| core.js | Sorteio, nota, leitura da resposta da IA, IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
+| core.js | Sorteio, nota, leitura das questões coladas, IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
 | sw.js | Cache da aplicação e dos arquivos de disciplinas para uso offline. |
 | admin-config.json | Configuração do acesso local ao gerenciador, sem senha em texto. |
 | data/manifest.json | Disciplinas, assuntos, contagens, concursos, flashcards e controle de limpeza. |
@@ -151,6 +136,6 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 
 ## Conteúdo inicial
 
-Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. O banco inicial reúne questões de provas da COTEC (com a origem indicada) e questões inéditas geradas por IA.
+Concurso da Prefeitura de Patis, Edital 01/2026 (1ª Retificação): 65 cargos, 30 disciplinas e os assuntos do Anexo IV. Cada prova tem 30 questões com pesos 5, 3 e 2, somando 100 pontos, e mínimo de 50% dos pontos. O banco inicial reúne questões de provas da COTEC (com a origem indicada) e questões inéditas.
 
 O campo `resetId` do manifest limpa, uma única vez, o conteúdo e o histórico guardados em cada navegador. Troque o valor somente se quiser zerar tudo novamente.
