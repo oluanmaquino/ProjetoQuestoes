@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "2026-12-24T13:23:12.000Z",
+ "revision": "2026-12-24T15:24:37.000Z",
  "resetId": "patis-20261222b",
  "disciplines": [
   {
@@ -30,8 +30,8 @@
     "Conjugação verbal: presente, passado e futuro",
     "Formas nominais do verbo"
    ],
-   "count": 149,
-   "explanations": 149
+   "count": 283,
+   "explanations": 283
   },
   {
    "id": "matematica",
@@ -81,8 +81,8 @@
     "Medidas de comprimento e de tempo",
     "Formas geométricas: triângulos, retângulos e círculos"
    ],
-   "count": 362,
-   "explanations": 362
+   "count": 499,
+   "explanations": 499
   },
   {
    "id": "informatica",
@@ -94,8 +94,8 @@
     "Correio eletrônico e redes sociais",
     "Segurança e proteção de computador"
    ],
-   "count": 105,
-   "explanations": 100
+   "count": 171,
+   "explanations": 171
   },
   {
    "id": "conhecimentos-gerais",
@@ -107,8 +107,8 @@
     "Cultura e sociedade brasileira",
     "Meio ambiente"
    ],
-   "count": 100,
-   "explanations": 71
+   "count": 129,
+   "explanations": 129
   },
   {
    "id": "conhecimentos-didaticos",

@@ -97,6 +97,8 @@ Cadastro com formatos A–E, A–D ou Certo/Errado; disciplina, assunto, banca, 
 
 Importações TXT/JSON são conferidas antes de gravar. O assunto é obrigatório no TXT. A disciplina escolhida é aplicada ao lote. Duplicatas com mesmo enunciado e alternativas são ignoradas.
 
+A imagem do enunciado aparece antes do texto. Para colocá-la em outro ponto, escreva `[imagem]` no lugar desejado.
+
 ### TXT
 
 ```text
