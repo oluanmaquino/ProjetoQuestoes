@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "2026-12-24T15:24:37.000Z",
+ "revision": "2026-12-24T15:39:21.000Z",
  "resetId": "patis-20261222b",
  "disciplines": [
   {
@@ -30,8 +30,8 @@
     "Conjugação verbal: presente, passado e futuro",
     "Formas nominais do verbo"
    ],
-   "count": 283,
-   "explanations": 283
+   "count": 318,
+   "explanations": 318
   },
   {
    "id": "matematica",
@@ -81,8 +81,8 @@
     "Medidas de comprimento e de tempo",
     "Formas geométricas: triângulos, retângulos e círculos"
    ],
-   "count": 499,
-   "explanations": 499
+   "count": 528,
+   "explanations": 528
   },
   {
    "id": "informatica",
@@ -94,8 +94,8 @@
     "Correio eletrônico e redes sociais",
     "Segurança e proteção de computador"
    ],
-   "count": 171,
-   "explanations": 171
+   "count": 205,
+   "explanations": 205
   },
   {
    "id": "conhecimentos-gerais",
@@ -107,8 +107,8 @@
     "Cultura e sociedade brasileira",
     "Meio ambiente"
    ],
-   "count": 129,
-   "explanations": 129
+   "count": 139,
+   "explanations": 139
   },
   {
    "id": "conhecimentos-didaticos",
@@ -133,8 +133,8 @@
     "Temas contemporâneos e transversais",
     "Legislação e normas educacionais"
    ],
-   "count": 100,
-   "explanations": 100
+   "count": 132,
+   "explanations": 132
   },
   {
    "id": "esp-assistente-tecnico-educacional",
@@ -293,8 +293,8 @@
     "Direito Penal",
     "Direito Tributário"
    ],
-   "count": 101,
-   "explanations": 68
+   "count": 110,
+   "explanations": 77
   },
   {
    "id": "esp-assistente-social",
@@ -318,8 +318,8 @@
     "Sistema Único de Saúde (SUS)",
     "Estatutos: Idoso, ECA, Juventude e Igualdade Racial"
    ],
-   "count": 103,
-   "explanations": 60
+   "count": 112,
+   "explanations": 69
   },
   {
    "id": "esp-biomedico",
@@ -475,8 +475,8 @@
     "Projeto Político-Pedagógico",
     "Conhecimentos pedagógicos"
    ],
-   "count": 101,
-   "explanations": 81
+   "count": 108,
+   "explanations": 88
   },
   {
    "id": "esp-farmaceutico",
@@ -669,8 +669,8 @@
     "Desigualdade e exclusão social",
     "Psicologia Clínica"
    ],
-   "count": 102,
-   "explanations": 63
+   "count": 112,
+   "explanations": 73
   }
  ],
  "cards": [],
