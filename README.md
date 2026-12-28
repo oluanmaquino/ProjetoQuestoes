@@ -80,7 +80,11 @@ O aluno vê o item como **Em breve**. O administrador continua podendo cadastrar
 
 O aluno informa o nome e envia nota, sugestão ou aviso de erro em uma questão sem sair do site. O nome fica lembrado no navegador dele.
 
-Em **Área do administrador → Feedback dos alunos**, siga os passos para ligar um formulário do Google Forms. Sem formulário, o aluno copia a mensagem e envia por conta própria.
+As mensagens vão para o banco e aparecem no painel do administrador, que fica em outro repositório. O formulário do Google ligado em **Área do administrador → Feedback dos alunos** é só uma reserva, para quando o banco não responder.
+
+## Contagem de acessos
+
+O site registra um acesso por aparelho e por dia, com um número sorteado, sem nome nem conta. A origem vem do link: `?de=Instagram`, `?de=WhatsApp`, `?de=Facebook` ou `?de=Google`. Sem isso, o site tenta descobrir sozinho.
 
 ## Publicar no site
 

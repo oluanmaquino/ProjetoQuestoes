@@ -58,9 +58,29 @@ export async function accountCall(path,{method='POST',body,prefer,keepalive}={})
 }
 export async function endLogin(){const s=contaRead();contaWrite(null);if(s)await contaAuth('logout?scope=local',{},{Authorization:'Bearer '+s.access}).catch(()=>{})}
 export function dropLogin(){contaWrite(null)}
-// Uma consulta por dia mantém o banco ativo mesmo quando ninguém entra na conta.
-export function keepAwake(){
-  const day=new Date().toISOString().slice(0,10);
-  try{if(localStorage.getItem('pq-visita')===day)return;localStorage.setItem('pq-visita',day)}catch{return}
-  fetch(CONTA_URL+'/rest/v1/rpc/ping',{method:'POST',headers:{apikey:CONTA_KEY,'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
+// Chamada que também funciona sem conta. Com conta, o aviso ou feedback fica ligado a ela.
+export async function openCall(name,body){
+  if(contaRead())try{return await accountCall('rpc/'+name,{body})}catch(e){if(!e.expired)throw e}
+  let r;try{r=await fetch(CONTA_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:CONTA_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw Object.assign(Error('Sem conexão. Tente novamente.'),{offline:true})}
+  if(!r.ok)throw Object.assign(Error('Não foi possível enviar agora.'),{status:r.status});
 }
+
+// ---------- Contagem de acessos ----------
+// Um registro por aparelho e por dia, com um número sorteado. Não leva nome, e-mail nem respostas.
+export const deviceKind=(ua=navigator.userAgent)=>/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?'Tablet':/Mobi|iPhone|Android/i.test(ua)?'Celular':'Computador';
+export function visitSource(){
+  const known=['Instagram','WhatsApp','Facebook','Google','Direto','Outros sites'],q=new URLSearchParams(location.search),told=q.get('de')??q.get('utm_source');
+  if(told)return known.find(k=>k.toLowerCase()===told.toLowerCase())??'Outros sites';
+  if(/Instagram/i.test(navigator.userAgent))return 'Instagram';if(/FBAN|FBAV|FB_IAB/i.test(navigator.userAgent))return 'Facebook';
+  let host='';try{host=new URL(document.referrer).hostname}catch{return 'Direto'}
+  if(host===location.hostname||/^accounts\.google\.|\.supabase\.co$/.test(host))return 'Direto';
+  return /instagram/.test(host)?'Instagram':/whatsapp|^wa\.me$/.test(host)?'WhatsApp':/facebook|^fb\./.test(host)?'Facebook':/(^|\.)google\./.test(host)?'Google':'Outros sites';
+}
+let visitAt=0;
+export function registerVisit({source,role,open=false}={}){
+  if(navigator.webdriver||['localhost','127.0.0.1',''].includes(location.hostname))return;
+  let visitor;try{visitor=localStorage.getItem('pq-visitante');if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('pq-visitante',visitor)}}catch{return}
+  visitAt=Date.now();
+  fetch(CONTA_URL+'/rest/v1/rpc/register_visit',{method:'POST',keepalive:true,headers:{apikey:CONTA_KEY,'Content-Type':'application/json'},body:JSON.stringify({payload:{visitor,source,device:deviceKind(),role,open}})}).catch(()=>{});
+}
+export const visitIsOld=()=>Date.now()-visitAt>240000;
