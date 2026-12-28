@@ -5,7 +5,7 @@ Plataforma de estudos para concursos: concursos por cargo, prática de questões
 ## Publicar no GitHub Pages
 
 1. Extraia o ZIP.
-2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, conta.js, comunidade.js, privacidade.html, icone.png, google.svg, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
+2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, conta.js, editor.js, comunidade.js, privacidade.html, icone.png, google.svg, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
 3. No repositório, abra Settings → Pages.
 4. Em Build and deployment, selecione Deploy from a branch. Selecione a branch main e a pasta /(root), depois Save.
 5. Aguarde a publicação e abra o endereço exibido pelo GitHub.
@@ -53,7 +53,7 @@ Para treinar uma matéria só, use **Questões**.
 
 ## Caderno de erros
 
-Reúne toda questão que o aluno já errou, com a alternativa marcada, a certa, a explicação e um espaço para anotação. Fica em **A superar** enquanto a última resposta for errada e passa para **Superadas** quando é acertada. A aba **Anotadas** reúne toda questão com anotação, mesmo sem erro. O botão **Anotar** aparece em cada questão, na prática, no simulado e no resultado. O gabarito fica escondido enquanto a questão não foi respondida ou está em um simulado em andamento. Dá para filtrar por matéria e conteúdo e refazer. Respostas anteriores a esta versão não guardaram a alternativa marcada.
+Reúne toda questão que o aluno já errou, com a alternativa marcada, a certa, a explicação e um espaço para anotação. Fica em **A superar** enquanto a última resposta for errada e passa para **Superadas** quando é acertada. A aba **Anotadas** reúne toda questão com anotação, mesmo sem erro. A aba **Minha anotação** aparece em cada questão, na prática, no simulado e no resultado. O gabarito fica escondido enquanto a questão não foi respondida ou está em um simulado em andamento. Dá para filtrar por matéria e conteúdo e refazer. Respostas anteriores a esta versão não guardaram a alternativa marcada.
 
 ## Conta do aluno
 
@@ -66,11 +66,11 @@ Resolver questões não exige conta. Quem entra com o Google tem respostas, cade
 
 ## Comentários, porcentagem e avisos
 
-Depois de responder, o aluno vê os comentários da questão, dos mais curtidos aos menos. Ler não exige conta; comentar, curtir, responder e denunciar exige conta e apelido. Links são recusados. Com 3 denúncias, o comentário sai do site até a equipe decidir, no painel. O sino mostra respostas e curtidas recebidas.
+Embaixo de cada questão há cinco abas: Explicação, Comentários, Estatísticas, Minha anotação e Avisar erro. As três primeiras abrem depois de responder; a Explicação já vem aberta. Os comentários aparecem dos mais curtidos aos menos, aceitam negrito, itálico, sublinhado, marca-texto e listas e têm até 1.000 letras. Ler não exige conta; comentar, curtir, responder e denunciar exige conta e apelido. Links são recusados. Com 3 denúncias, o comentário sai do site até a equipe decidir, no painel. O sino mostra respostas e curtidas recebidas.
 
 A porcentagem de cada alternativa conta só a primeira resposta de cada pessoa, com ou sem conta, e aparece quando a questão tem 10 respostas (`SOC_MIN`, em comunidade.js).
 
-**A cada versão nova**, troque o número `?v=` em index.html, app.js, comunidade.js e sw.js e o `VERSION` do sw.js. É isso que faz todos receberem os arquivos novos na mesma hora.
+**A cada versão nova**, troque o número `?v=` em index.html, app.js, comunidade.js e sw.js (e em painel-questoes, quando editor.js mudar lá também) e o `VERSION` do sw.js. É isso que faz todos receberem os arquivos novos na mesma hora.
 
 ## Mudança de endereço
 
@@ -151,6 +151,7 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 | app.js | Navegação, login local, gerenciador, estudo, paginação, cortes, simulados e exportações. |
 | core.js | Sorteio, nota, leitura das questões coladas, IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
 | conta.js | Login com Google, chamadas ao banco e contagem de acessos. |
+| editor.js | Campo de comentário com formatação. |
 | comunidade.js | Avatares, porcentagem das alternativas, comentários, curtidas e avisos do sino. |
 | sw.js | Cache da aplicação e dos arquivos de disciplinas para uso offline. |
 | admin-config.json | Configuração do acesso local ao gerenciador, sem senha em texto. |

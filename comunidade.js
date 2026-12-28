@@ -1,6 +1,7 @@
 // Comunidade: avatares, porcentagem das alternativas, comentários, curtidas e avisos do sino.
-import {esc} from './core.js?v=28';
-import {accountUser,accountCall,openCall} from './conta.js?v=28';
+import {esc} from './core.js?v=29';
+import {accountUser,accountCall,openCall} from './conta.js?v=29';
+import {EDITOR_MAX,editorHtml,readEditor,richHtml,startEditor} from './editor.js?v=29';
 
 export const AVATARS={
   coruja:['Coruja','#5b7a3a','<path d="M24 30l12 8h28l12-8-2 26a24 26 0 0 1-48 0z" fill="#8a6242"/><ellipse cx="50" cy="76" rx="17" ry="13" fill="#d9bd97"/><path d="M42 72l4 4 4-4 4 4 4-4M45 80l5 4 5-4" stroke="#8a6242" stroke-width="2.2" fill="none"/><circle cx="38" cy="48" r="13" fill="#f4e6cd"/><circle cx="62" cy="48" r="13" fill="#f4e6cd"/><circle cx="39" cy="48" r="6.5" fill="#1d1f1c"/><circle cx="40.5" cy="46.4" r="2.08" fill="#fff"/><circle cx="61" cy="48" r="6.5" fill="#1d1f1c"/><circle cx="62.5" cy="46.4" r="2.08" fill="#fff"/><path d="M45.5 56h9L50 65z" fill="#f0a93b"/>'],
@@ -14,7 +15,9 @@ export const AVATARS={
   jabuti:['Jabuti','#f1f0df','<path d="M14 66c0-24 15-38 36-38s36 14 36 38z" fill="#6b5130"/><g fill="#e2ab45"><path d="M42 36h16l5 11-13 8-13-8z"/><path d="M22 52l11-1 6 11H18z"/><path d="M78 52l-11-1-6 11h21z"/></g><rect x="10" y="63" width="80" height="8" rx="4" fill="#4d3920"/><path d="M33 72c0-12 8-17 17-17s17 5 17 17-7 18-17 18-17-6-17-18z" fill="#7f9f5d"/><circle cx="41.5" cy="70" r="3.9" fill="#1d1f1c"/><circle cx="43" cy="68.4" r="1.248" fill="#fff"/><circle cx="58.5" cy="70" r="3.9" fill="#1d1f1c"/><circle cx="60" cy="68.4" r="1.248" fill="#fff"/><path d="M43 80q7 5 14 0" stroke="#1d1f1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'],
   sapo:['Sapo','#e58f6a','<circle cx="32" cy="34" r="12" fill="#6fa04a"/><circle cx="68" cy="34" r="12" fill="#6fa04a"/><ellipse cx="50" cy="59" rx="33" ry="26" fill="#6fa04a"/><path d="M22 66c8 12 48 12 56 0-1 13-13 20-28 20S23 79 22 66z" fill="#d7e6b0"/><circle cx="32" cy="33" r="8" fill="#fff"/><circle cx="68" cy="33" r="8" fill="#fff"/><circle cx="33" cy="34" r="4.6" fill="#1d1f1c"/><circle cx="34.5" cy="32.4" r="1.472" fill="#fff"/><circle cx="67" cy="34" r="4.6" fill="#1d1f1c"/><circle cx="68.5" cy="32.4" r="1.472" fill="#fff"/><path d="M28 60q22 16 44 0" stroke="#1d1f1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="46" cy="52" r="1.4" fill="#2f4a1c"/><circle cx="54" cy="52" r="1.4" fill="#2f4a1c"/><circle cx="25" cy="58" r="3.5" fill="#ef9a86"/><circle cx="75" cy="58" r="3.5" fill="#ef9a86"/>'],
   caramelo:['Cachorro caramelo','#6d8fb3','<path d="M25 32c-12 0-14 22-8 32 4 5 11 2 12-5l4-22zM75 32c12 0 14 22 8 32-4 5-11 2-12-5l-4-22z" fill="#a8682f"/><path d="M26 50c0-15 10-22 24-22s24 7 24 22c0 19-9 34-24 34S26 69 26 50z" fill="#d6924f"/><ellipse cx="50" cy="68" rx="14" ry="14" fill="#f3dab6"/><circle cx="38" cy="50" r="4.6" fill="#1d1f1c"/><circle cx="39.5" cy="48.4" r="1.472" fill="#fff"/><circle cx="62" cy="50" r="4.6" fill="#1d1f1c"/><circle cx="63.5" cy="48.4" r="1.472" fill="#fff"/><ellipse cx="50" cy="61" rx="6" ry="4.3" fill="#2b1b10"/><path d="M45 72h10v5a5 5 0 0 1-10 0z" fill="#e4736b"/><path d="M50 65v5M41 70q9 5 18 0" stroke="#1d1f1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'],
-  gato:['Gato','#b58fb0','<path d="M23 20l20 13-18 16zM77 20L57 33l18 16z" fill="#3a3d42"/><path d="M27 27l9 7-8 7zM73 27l-9 7 8 7z" fill="#e59b9b"/><ellipse cx="50" cy="56" rx="29" ry="26" fill="#3a3d42"/><ellipse cx="38" cy="52" rx="7.5" ry="8" fill="#d6e07a"/><ellipse cx="62" cy="52" rx="7.5" ry="8" fill="#d6e07a"/><ellipse cx="38" cy="52" rx="2.6" ry="6" fill="#1d1f1c"/><ellipse cx="62" cy="52" rx="2.6" ry="6" fill="#1d1f1c"/><path d="M46 63h8l-4 4z" fill="#e59b9b"/><path d="M50 67q-3 5-7 2M50 67q3 5 7 2M20 60l12 2M20 68l12-1M80 60l-12 2M80 68l-12-1" stroke="#c9ccd1" stroke-width="2" stroke-linecap="round" fill="none"/>']
+  gato:['Gato','#b58fb0','<path d="M23 20l20 13-18 16zM77 20L57 33l18 16z" fill="#3a3d42"/><path d="M27 27l9 7-8 7zM73 27l-9 7 8 7z" fill="#e59b9b"/><ellipse cx="50" cy="56" rx="29" ry="26" fill="#3a3d42"/><ellipse cx="38" cy="52" rx="7.5" ry="8" fill="#d6e07a"/><ellipse cx="62" cy="52" rx="7.5" ry="8" fill="#d6e07a"/><ellipse cx="38" cy="52" rx="2.6" ry="6" fill="#1d1f1c"/><ellipse cx="62" cy="52" rx="2.6" ry="6" fill="#1d1f1c"/><path d="M46 63h8l-4 4z" fill="#e59b9b"/><path d="M50 67q-3 5-7 2M50 67q3 5 7 2M20 60l12 2M20 68l12-1M80 60l-12 2M80 68l-12-1" stroke="#c9ccd1" stroke-width="2" stroke-linecap="round" fill="none"/>'],
+  // Só quem administra pode usar. O banco confere.
+  adm:['Administrador','#6f8f52','<path d="M20 14l19 24-15 10zM80 14L61 38l15 10z" fill="#c4622d"/><path d="M25 23l9 14-7 5zM75 23l-9 14 7 5z" fill="#33231a"/><path d="M24 44c4-10 14-13 26-13s22 3 26 13c-2 16-12 24-19 38-2 5-12 5-14 0-7-14-17-22-19-38z" fill="#d9743a"/><path d="M31 54c9 2 13 9 14 20 1 8 9 8 10 0 1-11 5-18 14-20-3 10-9 18-13 28-2 5-10 5-12 0-4-10-10-18-13-28z" fill="#f7e8d4"/><circle cx="38" cy="49" r="4.2" fill="#1d1f1c"/><circle cx="39.5" cy="47.4" r="1.34" fill="#fff"/><circle cx="62" cy="49" r="4.2" fill="#1d1f1c"/><circle cx="63.5" cy="47.4" r="1.34" fill="#fff"/><ellipse cx="50" cy="77" rx="5.5" ry="4" fill="#33231a"/><path d="M25.9 40.03h24.19q1.45 13.23 -6.05 17.99q-6.65 3.7 -12.7 0q-7.5 -5.29 -5.44 -17.99z" fill="#0d0f0e" stroke="#0d0f0e" stroke-width="2.4" stroke-linejoin="round"/><path d="M74.1 40.03h-24.19q-1.45 13.23 6.05 17.99q6.65 3.7 12.7 0q7.5 -5.29 5.44 -17.99z" fill="#0d0f0e" stroke="#0d0f0e" stroke-width="2.4" stroke-linejoin="round"/><path d="M47.68 41.94h4.65M25.9 42.15l-5 -2M74.1 42.15l5 -2" stroke="#0d0f0e" stroke-width="3.6" stroke-linecap="round"/><path d="M31.95 47.44l5.08 -4.45M56.92 47.44l5.08 -4.45" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>']
 };
 let avatarSerial=0;
 export function avatarSvg(id,label=''){
@@ -23,11 +26,12 @@ export function avatarSvg(id,label=''){
 }
 
 // ---------- Estado ----------
-const SOC_MIN=10,SOC_SHOWN=3,SOC_REPLIES=2,SOC_MAX=500,SOC_REASONS=['Ofensa','Propaganda','Informação errada','Outro motivo'];
+const SOC_MIN=10,SOC_SHOWN=3,SOC_REPLIES=2,SOC_REASONS=['Ofensa','Propaganda','Informação errada','Outro motivo'];
 let socApp={},socMe=null,socNotices=[],socFresh=0,socMeAt=0;
 const socData=new Map(),socQuestions=new Map(),socDrafts=new Map(),socAll=new Set(),socSort=new Map();
 let socOpen={menu:'',ask:'',reply:'',mark:''},socQueue=new Set(),socTimer=null;
 const socCount=(n,one,many)=>n.toLocaleString('pt-BR')+' '+(n===1?one:many);
+export const isStaff=()=>!!socMe?.staff;
 export const persona=()=>socMe?.persona??null;
 export function socialAgo(t){
   const m=Math.floor((Date.now()-new Date(t))/6e4);
@@ -38,6 +42,8 @@ const socIcon={
   bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/>',
   dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
 };
+// Selo de verificado de quem administra a plataforma.
+const socSeal='<svg class="cm-seal" viewBox="0 0 24 24" role="img" aria-label="Verificado"><path d="M12 1.500l2.700 2 3.300-.4 1.300 3.100 3.100 1.300-.4 3.300 2 2.700-2 2.700.4 3.300-3.100 1.300-1.300 3.100-3.300-.4-2.700 2-2.700-2-3.300.4-1.300-3.100L1.600 19.500l.4-3.300-2-2.700 2-2.700-.4-3.300 3.100-1.300L6 3.100l3.300.4z" transform="translate(1.200 -.3) scale(.9)"/><path class="ck" d="M7.500 12.200l3 3 6-6.400"/></svg>';
 const socSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${socIcon[k]}</svg>`;
 
 // ---------- Porcentagem ----------
@@ -60,48 +66,63 @@ export function sendPicks(){
   return socSending;
 }
 function statsHtml(id){
-  const q=socQuestions.get(id),picks=socData.get(id)?.picks;if(!q||!picks)return '';
-  const list=Array.from({length:q.size},(_,i)=>picks[i]??0),total=list.reduce((a,b)=>a+b,0);if(total<SOC_MIN)return '';
-  return `<section class="stats" aria-label="Como os alunos responderam"><div class="stats-head"><h3>Como os alunos responderam</h3><small>${socCount(total,'pessoa','pessoas')}</small></div>${list.map((n,i)=>{const p=Math.round(100*n/total);return `<div class="stats-row ${i===q.answer?'right':''}"><b>${q.ce?'CE'[i]:'ABCDE'[i]}</b><i><u style="width:${p}%"></u></i><span>${p}%</span></div>`}).join('')}</section>`;
+  const q=socQuestions.get(id),d=socData.get(id);if(!q)return '';
+  if(!d)return '<p class="cm-note">Carregando…</p>';if(!d.picks)return socFail(id,d);
+  const list=Array.from({length:q.size},(_,i)=>d.picks[i]??0),total=list.reduce((a,b)=>a+b,0),head=`<div class="stats-head"><h3>Como os alunos responderam</h3><small>${socCount(total,'pessoa','pessoas')}</small></div>`;
+  if(total<SOC_MIN)return head+`<p class="cm-note">A porcentagem aparece quando ${SOC_MIN} pessoas responderem esta questão. ${SOC_MIN-total===1?'Falta 1.':`Faltam ${SOC_MIN-total}.`}</p>`;
+  return head+list.map((n,i)=>{const p=Math.round(100*n/total);return `<div class="stats-row ${i===q.answer?'right':''}"><b>${q.ce?'CE'[i]:'ABCDE'[i]}</b><i><u style="width:${p}%"></u></i><span>${p}%</span></div>`}).join('')+'<p class="cm-note">Conta só a primeira resposta de cada pessoa.</p>';
 }
+const socFail=(id,d)=>`<p class="cm-note">${esc(d.error)} <button class="cm-more" data-action="soc-again" data-id="${esc(id)}">Tentar de novo</button></p>`;
 
 // ---------- Comentários ----------
 const socFind=id=>{for(const [q,d] of socData)for(const c of d.comments??[]){if(c.id===id)return {q,c,root:c};const r=c.replies.find(x=>x.id===id);if(r)return {q,c:r,root:c}}return null};
 const socMine=()=>persona()?avatarSvg(persona().avatar,null):avatarSvg('coruja',null);
 function socBox(key,q,label){
-  const text=socDrafts.get(key)??'';
-  return `<form class="cm-form ${text?'filled':''}" id="social-form" data-question="${esc(q)}" data-key="${esc(key)}"><textarea name="message" data-draft-key="${esc(key)}" maxlength="${SOC_MAX}" rows="1" aria-label="${label}" placeholder="${label}">${esc(text)}</textarea><div class="cm-send"><small><span data-left>${text.length}</span>/${SOC_MAX}</small>${key===q?'':'<button type="button" class="btn small ghost" data-action="soc-cancel">Cancelar</button>'}<button type="submit" class="btn small primary">${key===q?'Comentar':'Responder'}</button></div></form>`;
+  const rich=socDrafts.get(key)??'';
+  return `<form class="cm-form ${rich?'filled':''}" id="social-form" data-question="${esc(q)}" data-key="${esc(key)}">${editorHtml(key,label,rich)}<div class="cm-send"><small><span data-left>0</span>/${EDITOR_MAX.toLocaleString('pt-BR')}</small>${key===q?'':'<button type="button" class="btn small ghost" data-action="soc-cancel">Cancelar</button>'}<button type="submit" class="btn small primary">${key===q?'Comentar':'Responder'}</button></div></form>`;
 }
+function socCounter(form){const {rich,text}=readEditor(form.querySelector('.ed-area')),n=form.querySelector('[data-left]');form.classList.toggle('filled',!!text);n.textContent=text.length.toLocaleString('pt-BR');n.parentNode.classList.toggle('over',text.length>EDITOR_MAX);return {rich,text}}
 function socItem(c,q,root){
   if(c.deleted)return `<p class="cm-gone">Comentário apagado</p>`;
   const ask=socOpen.ask===c.id,signed=!!accountUser();
-  return `<div class="cm-one ${socOpen.mark===c.id?'mark':''}" data-comment="${esc(c.id)}">${avatarSvg(c.avatar,null)}<div class="cm-text"><div class="cm-top"><strong>${esc(c.nick)}</strong>${c.staff?'<span class="cm-team">EQUIPE</span>':''}<small>${socialAgo(c.at)}</small><button class="cm-dots" data-action="soc-menu" data-id="${esc(c.id)}" aria-expanded="${socOpen.menu===c.id}" aria-label="Opções do comentário de ${esc(c.nick)}">${socSvg('dots')}</button></div>${ask?`<div class="cm-ask">${c.mine?`<p>Apagar este comentário?</p><button class="btn small danger" data-action="soc-delete" data-id="${esc(c.id)}">Apagar</button>`:`<p>Por que você quer denunciar?</p>${SOC_REASONS.map(r=>`<button class="btn small" data-action="soc-report" data-id="${esc(c.id)}" data-reason="${r}">${r}</button>`).join('')}`}<button class="btn small ghost" data-action="soc-close">Cancelar</button></div>`:socOpen.menu===c.id?`<div class="cm-ask">${c.mine?`<button class="btn small danger" data-action="soc-ask" data-id="${esc(c.id)}">Apagar</button>`:c.reported?'<p>Você já denunciou este comentário.</p>':`<button class="btn small" data-action="soc-ask" data-id="${esc(c.id)}">Denunciar</button>`}<button class="btn small ghost" data-action="soc-close">Fechar</button></div>`:''}<p>${c.to?`<b class="cm-to">@${esc(c.to)}</b> `:''}${esc(c.body)}</p><div class="cm-acts"><button class="cm-like ${c.liked?'on':''}" data-action="soc-like" data-id="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="${c.mine?'Curtidas':c.liked?'Descurtir':'Curtir'}: ${c.likes}" ${c.mine?'disabled':''}>${socSvg('heart')}${c.likes||''}</button><button data-action="soc-reply" data-id="${esc(c.id)}">Responder</button></div>${socOpen.reply===c.id&&signed?socBox('r:'+c.id,q,'Responder a '+esc(c.nick)):''}</div></div>`;
+  return `<div class="cm-one ${socOpen.mark===c.id?'mark':''}" data-comment="${esc(c.id)}">${avatarSvg(c.avatar,null)}<div class="cm-text"><div class="cm-top"><strong>${esc(c.nick)}</strong>${c.staff?socSeal+'<span class="cm-team">Administrador</span>':''}<small>${socialAgo(c.at)}</small><button class="cm-dots" data-action="soc-menu" data-id="${esc(c.id)}" aria-expanded="${socOpen.menu===c.id}" aria-label="Opções do comentário de ${esc(c.nick)}">${socSvg('dots')}</button></div>${ask?`<div class="cm-ask">${c.mine?`<p>Apagar este comentário?</p><button class="btn small danger" data-action="soc-delete" data-id="${esc(c.id)}">Apagar</button>`:`<p>Por que você quer denunciar?</p>${SOC_REASONS.map(r=>`<button class="btn small" data-action="soc-report" data-id="${esc(c.id)}" data-reason="${r}">${r}</button>`).join('')}`}<button class="btn small ghost" data-action="soc-close">Cancelar</button></div>`:socOpen.menu===c.id?`<div class="cm-ask">${c.mine?`<button class="btn small danger" data-action="soc-ask" data-id="${esc(c.id)}">Apagar</button>`:c.reported?'<p>Você já denunciou este comentário.</p>':`<button class="btn small" data-action="soc-ask" data-id="${esc(c.id)}">Denunciar</button>`}<button class="btn small ghost" data-action="soc-close">Fechar</button></div>`:''}<div class="cm-body">${c.to?`<b class="cm-to">@${esc(c.to)}</b> `:''}${richHtml(c.rich,c.body)}</div><div class="cm-acts"><button class="cm-like ${c.liked?'on':''}" data-action="soc-like" data-id="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="${c.mine?'Curtidas':c.liked?'Descurtir':'Curtir'}: ${c.likes}" ${c.mine?'disabled':''}>${socSvg('heart')}${c.likes||''}</button><button data-action="soc-reply" data-id="${esc(c.id)}">Responder</button></div>${socOpen.reply===c.id&&signed?socBox('r:'+c.id,q,'Responder a '+esc(c.nick)):''}</div></div>`;
 }
 function socThread(c,q){
   const all=socAll.has(c.id)||c.replies.length<=SOC_REPLIES,list=all?c.replies:c.replies.slice(0,SOC_REPLIES),rest=c.replies.length-list.length;
   return `<li>${socItem(c,q,c)}${c.replies.length?`<ul class="cm-replies">${list.map(r=>`<li>${socItem(r,q,c)}</li>`).join('')}${rest?`<li><button class="cm-more" data-action="soc-all" data-id="${esc(c.id)}">Ver mais ${socCount(rest,'resposta','respostas')}</button></li>`:''}</ul>`:''}</li>`;
 }
+const socTotal=d=>(d?.comments??[]).reduce((n,c)=>n+(c.deleted?0:1)+c.replies.length,0);
 function socialHtml(id){
   const d=socData.get(id);
   if(!d)return '<h3>Comentários</h3><p class="cm-note">Carregando…</p>';
-  if(d.error)return `<h3>Comentários</h3><p class="cm-note">${esc(d.error)} <button class="cm-more" data-action="soc-again" data-id="${esc(id)}">Tentar de novo</button></p>`;
-  const total=d.comments.reduce((n,c)=>n+(c.deleted?0:1)+c.replies.length,0),recent=socSort.get(id)==='new',list=recent?[...d.comments].sort((a,b)=>b.at.localeCompare(a.at)):d.comments,all=socAll.has(id)||list.length<=SOC_SHOWN,shown=all?list:list.slice(0,SOC_SHOWN);
+  if(d.error)return '<h3>Comentários</h3>'+socFail(id,d);
+  const total=socTotal(d),recent=socSort.get(id)==='new',list=recent?[...d.comments].sort((a,b)=>b.at.localeCompare(a.at)):d.comments,all=socAll.has(id)||list.length<=SOC_SHOWN,shown=all?list:list.slice(0,SOC_SHOWN);
   const write=!accountUser()?`<button class="btn small" data-action="soc-login">Entrar para comentar</button>`:persona()?.blocked?'<p class="cm-note">Sua conta não pode participar dos comentários.</p>':`<div class="cm-new">${socMine()}${socBox(id,id,'Escreva uma dica ou dúvida')}</div>`;
   return `<div class="cm-head"><h3>Comentários${total?` <span class="badge green">${total}</span>`:''}</h3>${d.comments.length>1?`<button class="cm-more" data-action="soc-sort" data-id="${esc(id)}" aria-label="Ordem: ${recent?'mais recentes':'mais curtidos'}. Trocar.">${recent?'Mais recentes':'Mais curtidos'} ⇅</button>`:''}</div>${write}${list.length?`<ul class="cm-list">${shown.map(c=>socThread(c,id)).join('')}</ul>${all?'':`<button class="cm-more" data-action="soc-all" data-id="${esc(id)}">Ver mais ${socCount(list.length-shown.length,'comentário','comentários')}</button>`}`:'<p class="cm-note">Ninguém comentou ainda.</p>'}`;
 }
+// Redesenha sem mexer no campo em que a pessoa está escrevendo.
 function socPaint(id){
-  const same=el=>el.dataset.social===id,active=document.activeElement,key=active?.dataset?.draftKey,at=key&&[active.selectionStart,active.selectionEnd];
+  const n=socTotal(socData.get(id));
+  for(const el of document.querySelectorAll('[data-count]'))if(el.dataset.count===id){el.textContent=n||'';el.hidden=!n}
   for(const el of document.querySelectorAll('[data-stats]'))if(el.dataset.stats===id){const html=statsHtml(id);if(el.innerHTML!==html)el.innerHTML=html}
-  for(const el of document.querySelectorAll('[data-social]'))if(same(el))el.innerHTML=socialHtml(id);
-  if(key){const el=[...document.querySelectorAll('[data-draft-key]')].find(x=>x.dataset.draftKey===key);if(el&&el!==document.activeElement){el.focus({preventScroll:true});el.setSelectionRange(...at)}}
+  for(const el of document.querySelectorAll('[data-social]')){
+    if(el.dataset.social!==id)continue;
+    const forms=new Map([...el.querySelectorAll('.cm-form')].map(f=>[f.dataset.key,f])),active=document.activeElement?.closest?.('.ed-area'),sel=active&&el.contains(active)?getSelection():null,at=sel?.rangeCount?[sel.anchorNode,sel.anchorOffset,sel.focusNode,sel.focusOffset]:null;
+    el.innerHTML=socialHtml(id);
+    for(const f of el.querySelectorAll('.cm-form')){const old=forms.get(f.dataset.key);if(old)f.replaceWith(old);else socCounter(f)}
+    if(at&&el.contains(active)){active.focus({preventScroll:true});try{getSelection().setBaseAndExtent(...at)}catch{}}
+  }
 }
 const socPaintAll=()=>{for(const id of new Set([...document.querySelectorAll('[data-social]')].map(el=>el.dataset.social)))socPaint(id)};
 
 // Lugares na tela. Só aparecem depois de responder; quem chama decide isso.
 const socOff=()=>!!window.__SEED__;
 const socKnow=q=>socQuestions.set(q.id,{size:q.options.length,answer:q.answer,ce:q.type==='ce',discipline:q.disciplineId});
-export function statsSlot(q){if(socOff())return '';socKnow(q);return `<div data-stats="${esc(q.id)}">${statsHtml(q.id)}</div>`}
+export function statsSlot(q){if(socOff())return '';socKnow(q);return `<div class="stats" data-stats="${esc(q.id)}">${statsHtml(q.id)}</div>`}
 export function socialSlot(q){if(socOff())return '';socKnow(q);return `<section class="social" data-social="${esc(q.id)}" aria-label="Comentários">${socialHtml(q.id)}</section>`}
+
+// Marca na aba com a quantidade de comentários. Quem leva "data-watch" faz a busca quando aparece na tela.
+export function commentCount(q){if(socOff())return '';socKnow(q);const n=socTotal(socData.get(q.id));return `<em data-count="${esc(q.id)}" ${n?'':'hidden'}>${n||''}</em>`}
 
 // Busca só o que aparece na tela, juntando várias questões no mesmo pedido.
 async function socLoad(){
@@ -118,7 +139,7 @@ function socAskFor(id){
   if(d?.error)socData.delete(id);socQueue.add(id);clearTimeout(socTimer);socTimer=setTimeout(socLoad,60);
 }
 let socSeen=null;
-const socWatch=()=>{for(const el of document.querySelectorAll('[data-social]:not([data-on])')){el.dataset.on='';socSeen.observe(el)}};
+const socWatch=()=>{for(const el of document.querySelectorAll('[data-social]:not([data-on]),[data-watch]:not([data-on])')){el.dataset.on='';socSeen.observe(el)}};
 
 // ---------- Sino ----------
 export const bellButton=()=>socOff()||!accountUser()?'':`<button class="bell" data-action="soc-bell" aria-label="Notificações${socFresh?`: ${socCount(socFresh,'nova','novas')}`:''}" aria-expanded="${!!document.querySelector('.notices')}">${socSvg('bell')}${socFresh?`<b>${socFresh>99?'99+':socFresh}</b>`:''}</button>`;
@@ -134,7 +155,7 @@ export function closeNotices(){const el=document.querySelector('.notices');if(el
 function openNotices(){
   if(document.querySelector('.notices'))return closeNotices();
   const box=document.createElement('section');box.className='notices';box.setAttribute('aria-label','Notificações');
-  box.innerHTML=`<h2>Notificações</h2>${socNotices.length?`<ul>${socNotices.map(n=>`<li><button class="${n.fresh?'fresh':''}" data-action="soc-go" data-question="${esc(n.question)}" data-discipline="${esc(n.discipline)}" data-id="${esc(n.item)}">${avatarSvg(n.avatar,null)}<span><strong>${esc(n.nick)}</strong>${n.kind==='reply'?' respondeu: ':n.people>1?` e <strong>mais ${socCount(n.people-1,'pessoa','pessoas')}</strong> curtiram seu comentário: `:' curtiu seu comentário: '}<q>${esc(n.body)}${n.body.length>=90?'…':''}</q><small>${socialAgo(n.at)}${n.discipline?' · '+esc(socApp.subject(n.discipline)):''}</small></span></button></li>`).join('')}</ul>`:'<p class="cm-note">Quando alguém curtir ou responder um comentário seu, aparece aqui.</p>'}`;
+  box.innerHTML=`<h2>Notificações</h2>${socNotices.length?`<ul>${socNotices.map(n=>`<li><button class="${n.fresh?'fresh':''}" data-action="soc-go" data-question="${esc(n.question)}" data-discipline="${esc(n.discipline)}" data-id="${esc(n.item)}">${avatarSvg(n.avatar,null)}<span><strong>${esc(n.nick)}</strong>${n.staff?socSeal:''}${n.kind==='reply'?' respondeu: ':n.people>1?` e <strong>mais ${socCount(n.people-1,'pessoa','pessoas')}</strong> curtiram seu comentário: `:' curtiu seu comentário: '}<q>${esc(n.body)}${n.body.length>=90?'…':''}</q><small>${socialAgo(n.at)}${n.discipline?' · '+esc(socApp.subject(n.discipline)):''}</small></span></button></li>`).join('')}</ul>`:'<p class="cm-note">Quando alguém curtir ou responder um comentário seu, aparece aqui.</p>'}`;
   document.body.append(box);const top=document.querySelector('.topbar')?.getBoundingClientRect().bottom??70;box.style.top=Math.max(8,top+8)+'px';
   if(socFresh){socFresh=0;accountCall('rpc/notices_seen',{body:{}}).then(()=>{socNotices=socNotices.map(n=>({...n,fresh:false}))}).catch(()=>{})}
   socBell();
@@ -183,18 +204,23 @@ export const SOCIAL_ACTIONS={
   },
 };
 export async function submitComment(form){
-  const {question,key}=form.dataset,message=String(new FormData(form).get('message')).trim();if(message.length<2)throw Error('Escreva o seu comentário.');
-  socDrafts.set(key,message);if(!socReady())return;
-  const target=key.startsWith('r:')?key.slice(2):null,c=await accountCall('rpc/comment_add',{body:{question,discipline:socQuestions.get(question)?.discipline??'',message,target}}),d=socData.get(question);
+  const {question,key}=form.dataset,area=form.querySelector('.ed-area'),{rich,text}=readEditor(area);if(text.length<2)throw Error('Escreva o seu comentário.');if(text.length>EDITOR_MAX)throw Error(`O comentário passou do limite em ${socCount(text.length-EDITOR_MAX,'letra','letras')}.`);
+  socDrafts.set(key,rich);if(!socReady())return;
+  const target=key.startsWith('r:')?key.slice(2):null,c=await accountCall('rpc/comment_add',{body:{question,discipline:socQuestions.get(question)?.discipline??'',message:text,rich,target}}),d=socData.get(question);
+  area.innerHTML='';socCounter(form);
   socDrafts.delete(key);
   if(d?.comments){if(c.parent){const root=d.comments.find(x=>x.id===c.parent);root?.replies.push(c);socAll.add(c.parent)}else d.comments=[c,...d.comments]}
   if(target)socOpen={...socOpen,reply:''};document.activeElement?.blur?.();socPaint(question);socApp.toast(target?'Resposta enviada.':'Comentário enviado.');
 }
 export function startSocial(app){
   socApp=app;if(socOff())return;
-  socSeen=new IntersectionObserver(list=>{for(const x of list)if(x.isIntersecting){socSeen.unobserve(x.target);socAskFor(x.target.dataset.social)}},{rootMargin:'300px'});
+  socSeen=new IntersectionObserver(list=>{for(const x of list)if(x.isIntersecting){socSeen.unobserve(x.target);socAskFor(x.target.dataset.social??x.target.dataset.watch)}},{rootMargin:'300px'});
   new MutationObserver(socWatch).observe(document.body,{childList:true,subtree:true});socWatch();sendPicks();
-  document.addEventListener('input',e=>{const key=e.target.dataset?.draftKey;if(!key)return;const text=e.target.value;if(text)socDrafts.set(key,text);else socDrafts.delete(key);const f=e.target.form;f.classList.toggle('filled',!!text);f.querySelector('[data-left]').textContent=text.length;e.target.style.height='auto';e.target.style.height=Math.min(260,e.target.scrollHeight+2)+'px'});
+  startEditor();
+  // Os botões se recolhem um pouco depois: se sumissem na hora, a página andaria e o toque em outro botão se perderia.
+  document.addEventListener('focusin',e=>e.target.closest?.('.cm-form')?.classList.add('open'));
+  document.addEventListener('focusout',e=>{const form=e.target.closest?.('.cm-form');if(form)setTimeout(()=>{if(!form.contains(document.activeElement))form.classList.remove('open')},350)});
+  document.addEventListener('input',e=>{const area=e.target.closest?.('.ed-area[data-draft-key]'),form=area?.closest('.cm-form');if(!form)return;const {rich,text}=socCounter(form);if(text)socDrafts.set(area.dataset.draftKey,rich);else socDrafts.delete(area.dataset.draftKey)});
   document.addEventListener('click',e=>{if(!e.target.closest('.notices,.bell'))closeNotices()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.notices')){closeNotices();document.querySelector('.bell')?.focus()}});
   const again=()=>{if(!document.hidden&&accountUser()&&Date.now()-socMeAt>150000&&!document.querySelector('.notices'))refreshMe().catch(()=>{})};
