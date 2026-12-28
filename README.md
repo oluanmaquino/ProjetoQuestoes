@@ -5,7 +5,7 @@ Plataforma de estudos para concursos: concursos por cargo, prática de questões
 ## Publicar no GitHub Pages
 
 1. Extraia o ZIP.
-2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, conta.js, privacidade.html, icone.png, google.svg, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
+2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, conta.js, comunidade.js, privacidade.html, icone.png, google.svg, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
 3. No repositório, abra Settings → Pages.
 4. Em Build and deployment, selecione Deploy from a branch. Selecione a branch main e a pasta /(root), depois Save.
 5. Aguarde a publicação e abra o endereço exibido pelo GitHub.
@@ -63,6 +63,14 @@ Resolver questões não exige conta. Quem entra com o Google tem respostas, cade
 - **Zerar estatísticas**, em Desempenho, apaga tudo ou uma matéria, em todos os aparelhos.
 - **.github/workflows/manter-ativo.yml** consulta o banco uma vez por dia, para o plano gratuito não pausar por falta de uso.
 - Se o endereço do site mudar, atualize-o em Authentication → URL Configuration, no Supabase.
+
+## Comentários, porcentagem e avisos
+
+Depois de responder, o aluno vê os comentários da questão, dos mais curtidos aos menos. Ler não exige conta; comentar, curtir, responder e denunciar exige conta e apelido. Links são recusados. Com 3 denúncias, o comentário sai do site até a equipe decidir, no painel. O sino mostra respostas e curtidas recebidas.
+
+A porcentagem de cada alternativa conta só a primeira resposta de cada pessoa, com ou sem conta, e aparece quando a questão tem 10 respostas (`SOC_MIN`, em comunidade.js).
+
+**A cada versão nova**, troque o número `?v=` em index.html, app.js, comunidade.js e sw.js e o `VERSION` do sw.js. É isso que faz todos receberem os arquivos novos na mesma hora.
 
 ## Mudança de endereço
 
@@ -142,6 +150,8 @@ Lista de objetos com `subject`, `type` ("5", "4" ou "ce"), `statement`, `options
 | styles.css | Tema escuro, painéis, formulários, questões, tesoura, login e responsividade. |
 | app.js | Navegação, login local, gerenciador, estudo, paginação, cortes, simulados e exportações. |
 | core.js | Sorteio, nota, leitura das questões coladas, IndexedDB, transações, validação, leitura TXT, escape de conteúdo e geração ZIP. |
+| conta.js | Login com Google, chamadas ao banco e contagem de acessos. |
+| comunidade.js | Avatares, porcentagem das alternativas, comentários, curtidas e avisos do sino. |
 | sw.js | Cache da aplicação e dos arquivos de disciplinas para uso offline. |
 | admin-config.json | Configuração do acesso local ao gerenciador, sem senha em texto. |
 | data/manifest.json | Disciplinas, assuntos, contagens, concursos, flashcards e controle de limpeza. |

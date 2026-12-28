@@ -49,11 +49,13 @@ async function contaToken(){
     if(e.status>=400&&e.status<500&&e.status!==429){contaWrite(null);throw Object.assign(Error('Sua sessão terminou. Entre novamente.'),{expired:true})}throw e}finally{contaRefresh=null}})();
   await contaRefresh;return contaRead().access;
 }
+// O código 22023 marca os avisos escritos para o aluno, como "Esse apelido já está em uso".
+const contaError=(r,d,text)=>Object.assign(Error(r.status===401?'Sua sessão terminou. Entre novamente.':d?.code==='22023'&&d.message?d.message:text),{status:r.status,expired:r.status===401});
 export async function accountCall(path,{method='POST',body,prefer,keepalive}={}){
   const token=await contaToken();let r;
   try{r=await fetch(CONTA_URL+'/rest/v1/'+path,{method,keepalive,headers:{apikey:CONTA_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',...(prefer?{Prefer:prefer}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})})}catch{throw Object.assign(Error('Sem conexão com a sua conta. Tente novamente.'),{offline:true})}
   const text=await r.text();let d=null;try{d=text?JSON.parse(text):null}catch{}
-  if(!r.ok)throw Object.assign(Error(r.status===401?'Sua sessão terminou. Entre novamente.':'Não foi possível falar com a sua conta agora.'),{status:r.status,expired:r.status===401});
+  if(!r.ok)throw contaError(r,d,'Não foi possível falar com a sua conta agora.');
   return d;
 }
 export async function endLogin(){const s=contaRead();contaWrite(null);if(s)await contaAuth('logout?scope=local',{},{Authorization:'Bearer '+s.access}).catch(()=>{})}
@@ -62,7 +64,9 @@ export function dropLogin(){contaWrite(null)}
 export async function openCall(name,body){
   if(contaRead())try{return await accountCall('rpc/'+name,{body})}catch(e){if(!e.expired)throw e}
   let r;try{r=await fetch(CONTA_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:CONTA_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw Object.assign(Error('Sem conexão. Tente novamente.'),{offline:true})}
-  if(!r.ok)throw Object.assign(Error('Não foi possível enviar agora.'),{status:r.status});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok)throw contaError(r,d,'Não foi possível enviar agora.');
+  return d;
 }
 
 // ---------- Contagem de acessos ----------
