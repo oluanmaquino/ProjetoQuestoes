@@ -122,25 +122,6 @@ export function cleanNotes(value){
   return notes;
 }
 
-export const buildProgress=({history,notes,target,studentName})=>({format:'questoes-progresso',version:1,exportedAt:new Date().toISOString(),history,notes,target,studentName});
-
-// Junta o arquivo com o que já existe: nada é apagado e a mesma resposta não conta duas vezes.
-export function mergeProgress(current,file){
-  if(file?.format!=='questoes-progresso'||file.version!==1||!Array.isArray(file.history))throw Error('Este arquivo não é um progresso do Projeto Questões.');
-  const known=new Set(current.history.map(h=>h.id)),added=[];
-  for(const h of file.history){
-    if(typeof h?.id!=='string'||!h.id||typeof h.correct!=='boolean'||typeof h.disciplineId!=='string'||!Number.isFinite(Date.parse(h.date)))throw Error('O arquivo de progresso está danificado.');
-    if(known.has(h.id))continue;
-    known.add(h.id);
-    added.push({id:h.id,questionId:String(h.questionId??''),disciplineId:h.disciplineId,subject:String(h.subject??''),...(Number.isInteger(h.selected)?{selected:h.selected}:{}),correct:h.correct,date:new Date(h.date).toISOString()});
-  }
-  const history=[...current.history,...added].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)),notes={...current.notes};
-  let changedNotes=0;
-  for(const [id,n] of Object.entries(cleanNotes(file.notes??{})))if(!notes[id]||n.date>notes[id].date){notes[id]=n;changedNotes++}
-  const t=file.target,target=current.target??(typeof t?.contestId==='string'&&typeof t?.roleId==='string'?{contestId:t.contestId,roleId:t.roleId}:null);
-  return {history,notes,target,studentName:current.studentName||(typeof file.studentName==='string'?file.studentName.slice(0,80):''),added:added.length,changedNotes};
-}
-
 // ---------- Leitura da resposta da IA ----------
 export const fingerprint=q=>((q.support??'')+'|'+q.statement+'|'+q.options.join('|')).toLowerCase().replace(/\s+/g,' ').trim();
 

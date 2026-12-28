@@ -1,0 +1,66 @@
+// Conta do aluno: login com Google e chamadas ao Supabase. A chave abaixo é pública;
+// quem protege os dados são as regras do banco, que só liberam a cada aluno o que é dele.
+const CONTA_URL='https://bbejifprmlbgplufqfmx.supabase.co';
+const CONTA_KEY='sb_publishable_2WQyDTbZRznBkIsZBv5KjQ_Nd3UWYEN';
+const CONTA_LOCAL='pq-conta',CONTA_PKCE='pq-conta-verificador';
+const contaRead=()=>{try{return JSON.parse(localStorage.getItem(CONTA_LOCAL))}catch{return null}};
+const contaWrite=s=>{if(s)localStorage.setItem(CONTA_LOCAL,JSON.stringify(s));else localStorage.removeItem(CONTA_LOCAL)};
+const b64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+
+export const accountUser=()=>contaRead()?.user??null;
+
+function contaKeep(d){
+  const m=d.user?.user_metadata??{},old=contaRead();
+  contaWrite({access:d.access_token,refresh:d.refresh_token,expires:Date.now()+(d.expires_in??3600)*1000,user:d.user?{id:d.user.id,email:d.user.email??'',name:String(m.full_name??m.name??'').slice(0,80)}:old?.user});
+}
+async function contaAuth(path,body,headers={}){
+  let r;try{r=await fetch(CONTA_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:CONTA_KEY,'Content-Type':'application/json',...headers},body:JSON.stringify(body??{})})}catch{throw Object.assign(Error('Sem conexão com a sua conta. Tente novamente.'),{offline:true})}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(Error('Não foi possível entrar. Tente novamente.'),{status:r.status});
+  return d;
+}
+
+// O Google não permite entrar pelo navegador interno do Instagram, do Facebook e de outros aplicativos.
+export const insideApp=(ua=navigator.userAgent)=>/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(ua);
+
+export async function startLogin(){
+  if(!crypto.subtle)throw Error('Abra o site pelo endereço com https para entrar.');
+  const verifier=b64url(crypto.getRandomValues(new Uint8Array(48))),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+  localStorage.setItem(CONTA_PKCE,verifier);
+  location.assign(CONTA_URL+'/auth/v1/authorize?'+new URLSearchParams({provider:'google',redirect_to:location.origin+location.pathname,code_challenge:b64url(hash),code_challenge_method:'s256',prompt:'select_account'}));
+}
+// Volta do Google: troca o código pelo acesso e limpa o endereço. Devolve true se entrou agora.
+export async function finishLogin(){
+  const p=new URLSearchParams(location.search),code=p.get('code'),error=p.get('error');
+  if(!code&&!error)return false;
+  const verifier=localStorage.getItem(CONTA_PKCE);localStorage.removeItem(CONTA_PKCE);
+  window.history.replaceState(null,'',location.pathname+location.hash);
+  if(error)throw Error(error==='access_denied'?'Você cancelou a entrada com o Google.':'Não foi possível entrar com o Google. Tente novamente.');
+  if(!verifier)return false;
+  contaKeep(await contaAuth('token?grant_type=pkce',{auth_code:code,code_verifier:verifier}));return true;
+}
+
+let contaRefresh=null;
+async function contaToken(){
+  const s=contaRead();if(!s)throw Object.assign(Error('Entre na sua conta para continuar.'),{expired:true});
+  if(s.expires-Date.now()>60000)return s.access;
+  contaRefresh??=(async()=>{try{contaKeep(await contaAuth('token?grant_type=refresh_token',{refresh_token:s.refresh}))}catch(e){
+    const now=contaRead();if(now&&now.refresh!==s.refresh)return;
+    if(e.status>=400&&e.status<500&&e.status!==429){contaWrite(null);throw Object.assign(Error('Sua sessão terminou. Entre novamente.'),{expired:true})}throw e}finally{contaRefresh=null}})();
+  await contaRefresh;return contaRead().access;
+}
+export async function accountCall(path,{method='POST',body,prefer,keepalive}={}){
+  const token=await contaToken();let r;
+  try{r=await fetch(CONTA_URL+'/rest/v1/'+path,{method,keepalive,headers:{apikey:CONTA_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',...(prefer?{Prefer:prefer}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})})}catch{throw Object.assign(Error('Sem conexão com a sua conta. Tente novamente.'),{offline:true})}
+  const text=await r.text();let d=null;try{d=text?JSON.parse(text):null}catch{}
+  if(!r.ok)throw Object.assign(Error(r.status===401?'Sua sessão terminou. Entre novamente.':'Não foi possível falar com a sua conta agora.'),{status:r.status,expired:r.status===401});
+  return d;
+}
+export async function endLogin(){const s=contaRead();contaWrite(null);if(s)await contaAuth('logout?scope=local',{},{Authorization:'Bearer '+s.access}).catch(()=>{})}
+export function dropLogin(){contaWrite(null)}
+// Uma consulta por dia mantém o banco ativo mesmo quando ninguém entra na conta.
+export function keepAwake(){
+  const day=new Date().toISOString().slice(0,10);
+  try{if(localStorage.getItem('pq-visita')===day)return;localStorage.setItem('pq-visita',day)}catch{return}
+  fetch(CONTA_URL+'/rest/v1/rpc/ping',{method:'POST',headers:{apikey:CONTA_KEY,'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
+}

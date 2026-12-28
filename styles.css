@@ -80,3 +80,78 @@
 
 /* Imagem no ponto certo do enunciado */
 .statement+.question-image{margin-top:-6px}.question-image{display:block;margin-bottom:18px}.question-image+.statement{margin-top:0}.question-top+.question-image,.questionmeta+.question-image,.support+.question-image,.book-body>.question-image:first-child{margin-top:16px}
+.pqmark{display:block;width:100%;height:100%}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes grow{from{width:0}}
+@keyframes fill-ring{from{stroke-dasharray:0 327}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.14)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes spin-in{from{opacity:0;transform:scale(.85) rotate(-40deg)}}
+.content.enter>*{animation:rise .28s cubic-bezier(.2,.7,.3,1) backwards}
+.content.enter>:nth-child(2){animation-delay:.05s}
+.content.enter>:nth-child(3){animation-delay:.1s}
+.content.enter>:nth-child(n+4){animation-delay:.15s}
+.enter .bar span{animation:grow .6s .2s cubic-bezier(.2,.7,.3,1) backwards}
+.enter .ring-on{animation:fill-ring .7s .2s cubic-bezier(.2,.7,.3,1) backwards}
+.enter .pie{animation:spin-in .5s .15s cubic-bezier(.2,.7,.3,1) backwards}
+.just .option-row.correct .option-letter{animation:pop .35s ease-out}
+.just .option-row.wrong{animation:shake .35s ease-out}
+.just .explanation{animation:rise .3s .1s cubic-bezier(.2,.7,.3,1) backwards}
+.btn,.option-row,.page-number,.nav button{transition:background .15s,border-color .15s,color .15s,transform .12s}
+.btn:active:not(:disabled),.page-number:active{transform:scale(.97)}
+.option-row:has(.option-answer:active:not(:disabled)){transform:scale(.99)}
+dialog{opacity:0;transform:translateY(14px) scale(.98);transition:opacity .2s,transform .2s,overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+dialog::backdrop{opacity:0;transition:opacity .2s,overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;transform:translateY(14px) scale(.98)}dialog[open]::backdrop{opacity:0}}
+.boot{min-height:100vh;min-height:100dvh;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.boot.bye{position:fixed;inset:0;z-index:200;background:var(--bg);pointer-events:none;animation:bye .28s ease-in forwards}
+@keyframes bye{to{opacity:0}}
+.ld{width:112px;height:112px;display:block;overflow:hidden;border-radius:23%}
+.typed{font-size:1.65rem;font-weight:800;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.typed i{font-style:normal;position:relative;animation:typed .01s calc(.15s + var(--n)*.075s) backwards}
+.typed i::after{content:"";position:absolute;right:-5px;top:.12em;width:3px;height:1.02em;border-radius:2px;background:#b9d09c;opacity:0;animation:caret .075s calc(.15s + var(--n)*.075s)}
+.typed i:last-child::after{animation:caret .5s calc(.15s + var(--n)*.075s) 2 steps(1)}
+@keyframes typed{from{opacity:0}}
+@keyframes caret{0%,60%{opacity:1}61%,to{opacity:0}}
+.ld-p{stroke-dasharray:1;animation:draw .5s ease-out backwards}
+.ld-v{stroke-dasharray:1 2;animation:mark 2.4s infinite}
+.ld-q{animation:seek 2.4s infinite cubic-bezier(.45,0,.3,1)}
+.ld-d{transform-box:fill-box;transform-origin:center;animation:fill 2.4s infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes seek{0%,8%{transform:none}22%{transform:translate(-172px,-52px)}36%{transform:translate(-150px,64px)}52%,62%{transform:none}68%{transform:translate(0,-9px)}74%,to{transform:none}}
+@keyframes fill{0%,50%{transform:scale(0)}60%,94%{transform:none}to{transform:scale(0)}}
+@keyframes mark{0%,59%{stroke-dashoffset:1;opacity:0}60%{stroke-dashoffset:1;opacity:1}72%,92%{stroke-dashoffset:0;opacity:1}94%,to{stroke-dashoffset:0;opacity:0}}
+.wait{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);color:var(--muted);animation:typed .2s backwards}
+.wait .ld{width:84px;height:84px}
+.boot.bye .ld *,.boot.bye .typed i,.boot.bye .typed i::after{animation:none}
+button,a,label{-webkit-tap-highlight-color:transparent}
+.topbar .topright .account-avatar{display:grid;height:38px;width:38px;border:0;border-radius:50%;cursor:pointer;font-size:.95rem;letter-spacing:0}
+.account-avatar:focus-visible{outline:2px solid #b6cc9e;outline-offset:2px}
+.btn.wide{width:100%;min-height:48px;margin-top:9px;justify-content:center}
+.btn.plain{background:none;border-color:transparent}
+.btn.google{background:#f1f3f4;color:#1b1e20;border-color:#f1f3f4;font-size:1rem}
+.btn.google:hover{background:#fff}
+dialog.account{width:min(430px,calc(100% - 28px))}
+dialog.account .modalhead{border:0;background:none;padding:12px 12px 0;justify-content:flex-end}
+dialog.account .modalhead h2{display:none}
+dialog.account .modalbody{padding:0 26px 26px;text-align:center}
+dialog.account .modalbody>h2{font-size:1.4rem;line-height:1.25;margin:0 0 8px}
+dialog.account .modalbody>p{margin:0 0 18px;line-height:1.5}
+.account-mark{width:62px;height:62px;border-radius:15px;background:#b9d09c;margin:0 auto 18px;overflow:hidden}
+dialog.account ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:11px;text-align:left}
+dialog.account li{display:flex;gap:11px;align-items:center;font-size:.95rem}
+dialog.account li svg,.account-ok svg{width:19px;height:19px;flex:none;color:#a8bc91}
+dialog.account .modalbody>.fine{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+dialog.account .fine a{color:inherit;text-decoration:underline}
+.account-who{display:flex;gap:14px;align-items:center;text-align:left;margin:4px 0 16px}
+.account-who .avatar{display:grid;width:52px;height:52px;border-radius:50%;font-size:1.25rem;flex:none}
+.account-who strong,.account-who small{display:block;overflow-wrap:anywhere}
+.account-who small{color:var(--muted);font-size:.87rem;margin-top:2px}
+.account-ok{display:flex;gap:10px;align-items:center;text-align:left;background:var(--soft);border-radius:9px;padding:13px 14px;font-size:.92rem;margin-bottom:8px}
+#reset-stats .muted,.formpanel>[data-cloud]{font-size:.92rem;line-height:1.6;margin:6px 0 16px}
+a.btn{text-decoration:none}
+#reset-stats .actions{align-items:end;flex-wrap:wrap}
+@media(max-width:520px){.topright{gap:8px}.topright .btn svg{display:none}.topright .btn{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}

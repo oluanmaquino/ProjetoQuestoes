@@ -5,7 +5,7 @@ Plataforma de estudos para concursos: concursos por cargo, prática de questões
 ## Publicar no GitHub Pages
 
 1. Extraia o ZIP.
-2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
+2. Coloque todo o conteúdo extraído na raiz do seu repositório: index.html, styles.css, app.js, core.js, conta.js, privacidade.html, icone.png, google.svg, sw.js, admin-config.json, README.md, .nojekyll e a pasta data. Não envie apenas o ZIP.
 3. No repositório, abra Settings → Pages.
 4. Em Build and deployment, selecione Deploy from a branch. Selecione a branch main e a pasta /(root), depois Save.
 5. Aguarde a publicação e abra o endereço exibido pelo GitHub.
@@ -14,7 +14,7 @@ Todos os caminhos são relativos, inclusive dados, imagens e service worker; fun
 
 ## Área do administrador: usuário e senha
 
-Clique em **Área do administrador**. Use o usuário e a senha fornecidos na conversa da entrega. Por privacidade, a senha em texto não acompanha os arquivos que serão publicados. O usuário inicial é **admin**.
+Clique em **Área do administrador**. Use o usuário e a senha definidos por quem administra o site. Por privacidade, a senha em texto não acompanha os arquivos que serão publicados. O usuário inicial é **admin**.
 
 Os botões de cadastro, edição, exclusão, disciplinas, importação, exportação e administração de flashcards ficam ocultos ou bloqueados na interface antes do login. URLs diretas de telas administrativas também levam ao formulário de acesso. A sessão termina ao sair ou recarregar a página.
 
@@ -24,7 +24,7 @@ O arquivo admin-config.json guarda usuário, salt aleatório, número de iteraç
 
 ## Início
 
-Quem ainda não escolheu o cargo vê a apresentação do concurso e a busca de cargo. Depois disso, o Início mostra os dias até a prova, a meta diária (10, 20, 30 ou 50 questões), a semana, os dias seguidos de estudo e uma sugestão: o conteúdo mais errado do cargo (a partir de 5 respostas e abaixo de 80% de acertos) ou, sem ponto fraco, uma matéria da prova. A meta fica só no aparelho.
+Quem ainda não escolheu o cargo vê a apresentação do concurso e a busca de cargo. Depois disso, o Início mostra os dias até a prova, a meta diária (10, 20, 30 ou 50 questões), a semana, os dias seguidos de estudo e uma sugestão: o conteúdo mais errado do cargo (a partir de 5 respostas e abaixo de 80% de acertos) ou, sem ponto fraco, uma matéria da prova. A meta fica no aparelho e, para quem entra, também na conta.
 
 ## Questões
 
@@ -55,13 +55,22 @@ Para treinar uma matéria só, use **Questões**.
 
 Reúne toda questão que o aluno já errou, com a alternativa marcada, a certa, a explicação e um espaço para anotação. Fica em **A superar** enquanto a última resposta for errada e passa para **Superadas** quando é acertada. A aba **Anotadas** reúne toda questão com anotação, mesmo sem erro. O botão **Anotar** aparece em cada questão, na prática, no simulado e no resultado. O gabarito fica escondido enquanto a questão não foi respondida ou está em um simulado em andamento. Dá para filtrar por matéria e conteúdo e refazer. Respostas anteriores a esta versão não guardaram a alternativa marcada.
 
+## Conta do aluno
+
+Resolver questões não exige conta. Quem entra com o Google tem respostas, caderno de erros, anotações, cargo, meta e rodada em andamento salvos no Supabase, iguais em todos os aparelhos. O que já foi respondido no aparelho sobe no primeiro login. Sem internet, as respostas ficam no aparelho e sobem depois. Ao sair, o progresso é retirado do aparelho e continua na conta.
+
+- **conta.js** guarda o endereço do projeto e a chave pública. Ela pode ficar no site: as regras do banco (RLS) só liberam a cada aluno os próprios dados. Nunca coloque aqui a chave secreta (service_role).
+- **Zerar estatísticas**, em Desempenho, apaga tudo ou uma matéria, em todos os aparelhos.
+- **.github/workflows/manter-ativo.yml** consulta o banco uma vez por dia, para o plano gratuito não pausar por falta de uso.
+- Se o endereço do site mudar, atualize-o em Authentication → URL Configuration, no Supabase.
+
+## Mudança de endereço
+
+O site fica em dois endereços, publicados do mesmo repositório: o antigo (GitHub Pages) e o novo, definido em `NEW_SITE`, no app.js. Quando o novo está no ar, quem abre o antigo recebe o convite para levar o progresso e entrar na conta. Quem ainda não tem progresso vai direto para o novo. Não configure o domínio em Settings → Pages: o GitHub passaria a redirecionar o endereço antigo e o progresso dos alunos ficaria inacessível.
+
 ## Desempenho
 
 Gráfico de acertos e erros, gráfico de questões por dia com botões de intervalo (7, 15, 30 e 90 dias, tudo ou datas escolhidas), resultado por matéria e, dentro dela, por conteúdo, do pior para o melhor. **Onde você mais erra** considera conteúdos com pelo menos 5 respostas. Todas as respostas contam, inclusive as repetidas.
-
-## Levar o progresso para outro aparelho
-
-Em **Desempenho**, **Salvar meu progresso** baixa um arquivo JSON com respostas, caderno de erros, anotações, cargo e nome usado no feedback. No outro aparelho, **Carregar progresso** soma ao que já existe, sem apagar nem contar em dobro. Não é automático e não leva uma rodada em andamento.
 
 ## Flashcards
 
@@ -81,7 +90,7 @@ Os arquivos precisam estar na raiz do repositório. Se outro navegador tiver pub
 
 ## Dados locais e publicação
 
-Questões cadastradas, alterações, flashcards e histórico são guardados no IndexedDB deste navegador. Histórico e anotações só passam para outro aparelho pelo arquivo de progresso. O conteúdo só chega ao site quando você publica. Limpar os dados do navegador apaga suas alterações locais. **Exporte um backup regularmente.**
+Questões cadastradas, alterações, flashcards e histórico são guardados no IndexedDB deste navegador. Histórico e anotações só passam para outro aparelho pela conta do aluno. O conteúdo só chega ao site quando você publica. Limpar os dados do navegador apaga suas alterações locais. **Exporte um backup regularmente.**
 
 Para atualizar o site, use **Publicar no site** ou exporte o site completo e substitua os arquivos. O backup inclui o histórico e as anotações; a distribuição do site inclui questões e cartões, sem histórico pessoal. O backup de conteúdo não altera a senha do gerenciador.
 
