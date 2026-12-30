@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "2026-12-24T15:57:10.000Z",
+ "revision": "2026-12-30T15:24:08.000Z",
  "resetId": "patis-20261222b",
  "disciplines": [
   {
@@ -265,7 +265,7 @@
     "Linguagem de programação"
    ],
    "count": 103,
-   "explanations": 71
+   "explanations": 103
   },
   {
    "id": "esp-administrador",
@@ -280,7 +280,7 @@
     "Gestão da qualidade"
    ],
    "count": 103,
-   "explanations": 88
+   "explanations": 103
   },
   {
    "id": "esp-advogado",
@@ -364,7 +364,7 @@
     "Legislação do SUS"
    ],
    "count": 109,
-   "explanations": 55
+   "explanations": 109
   },
   {
    "id": "esp-contador",

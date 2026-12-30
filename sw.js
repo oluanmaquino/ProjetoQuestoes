@@ -1,5 +1,5 @@
 // Cache application shell and original discipline files for offline access.
-const VERSION='questoes-v31-visual-20261230';
+const VERSION='questoes-v31-explicacoes2-20261230';
 // Pede sempre a versão do servidor, sem passar pela cópia que o navegador guarda por algumas horas.
 const fresh=f=>new Request(f,{cache:'reload'});
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(VERSION);await cache.addAll(['./','./index.html','./styles.css?v=31','./app.js?v=31','./core.js?v=31','./conta.js?v=31','./editor.js?v=31','./comunidade.js?v=31','./google.svg','./privacidade.html','./sw.js','./data/manifest.json'].map(fresh));await Promise.allSettled(['./icone.png','./README.md','./admin-config.json','./.nojekyll'].map(f=>cache.add(f)));const response=await cache.match('./data/manifest.json');const manifest=await response.json();await cache.addAll(manifest.disciplines.map(d=>'./data/'+d.id+'.json'));self.skipWaiting()})()));
