@@ -1,7 +1,7 @@
 // Comunidade: avatares, porcentagem das alternativas, comentários, curtidas e avisos do sino.
-import {esc} from './core.js?v=30';
-import {accountUser,accountCall,openCall} from './conta.js?v=30';
-import {EDITOR_MAX,editorHtml,readEditor,richHtml,startEditor} from './editor.js?v=30';
+import {esc} from './core.js?v=31';
+import {accountUser,accountCall,openCall} from './conta.js?v=31';
+import {EDITOR_MAX,editorHtml,readEditor,richHtml,startEditor} from './editor.js?v=31';
 
 export const AVATARS={
   coruja:['Coruja','#5b7a3a','<path d="M24 30l12 8h28l12-8-2 26a24 26 0 0 1-48 0z" fill="#8a6242"/><ellipse cx="50" cy="76" rx="17" ry="13" fill="#d9bd97"/><path d="M42 72l4 4 4-4 4 4 4-4M45 80l5 4 5-4" stroke="#8a6242" stroke-width="2.2" fill="none"/><circle cx="38" cy="48" r="13" fill="#f4e6cd"/><circle cx="62" cy="48" r="13" fill="#f4e6cd"/><circle cx="39" cy="48" r="6.5" fill="#1d1f1c"/><circle cx="40.5" cy="46.4" r="2.08" fill="#fff"/><circle cx="61" cy="48" r="6.5" fill="#1d1f1c"/><circle cx="62.5" cy="46.4" r="2.08" fill="#fff"/><path d="M45.5 56h9L50 65z" fill="#f0a93b"/>'],

@@ -2,7 +2,7 @@
 // quem protege os dados são as regras do banco, que só liberam a cada aluno o que é dele.
 const CONTA_URL='https://bbejifprmlbgplufqfmx.supabase.co';
 const CONTA_KEY='sb_publishable_2WQyDTbZRznBkIsZBv5KjQ_Nd3UWYEN';
-const CONTA_LOCAL='pq-conta',CONTA_PKCE='pq-conta-verificador';
+const CONTA_LOCAL='pq-conta',CONTA_PEDIDO='pq-conta-pedido';
 const contaRead=()=>{try{return JSON.parse(localStorage.getItem(CONTA_LOCAL))}catch{return null}};
 const contaWrite=s=>{if(s)localStorage.setItem(CONTA_LOCAL,JSON.stringify(s));else localStorage.removeItem(CONTA_LOCAL)};
 const b64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -23,21 +23,26 @@ async function contaAuth(path,body,headers={}){
 // O Google não permite entrar pelo navegador interno do Instagram, do Facebook e de outros aplicativos.
 export const insideApp=(ua=navigator.userAgent)=>/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(ua);
 
+// O Google devolve a pessoa direto a este endereço, com um comprovante de identidade (id_token) depois do "#".
+// O banco confere o comprovante. O nonce impede que ele seja usado de novo e o state confirma que o pedido saiu daqui.
+const GOOGLE_ID='345834183949-107dmmt7iq635plcg1mk1fd0g2nua732.apps.googleusercontent.com';
+const contaHome=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 export async function startLogin(){
   if(!crypto.subtle)throw Error('Abra o site pelo endereço com https para entrar.');
-  const verifier=b64url(crypto.getRandomValues(new Uint8Array(48))),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
-  localStorage.setItem(CONTA_PKCE,verifier);
-  location.assign(CONTA_URL+'/auth/v1/authorize?'+new URLSearchParams({provider:'google',redirect_to:location.origin+location.pathname,code_challenge:b64url(hash),code_challenge_method:'s256',prompt:'select_account'}));
+  const random=()=>b64url(crypto.getRandomValues(new Uint8Array(32))),nonce=random(),state=random();
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem(CONTA_PEDIDO,JSON.stringify({nonce,state,at:Date.now()}));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GOOGLE_ID,redirect_uri:contaHome(),response_type:'id_token',scope:'openid email profile',nonce:hash,state,prompt:'select_account'}));
 }
-// Volta do Google: troca o código pelo acesso e limpa o endereço. Devolve true se entrou agora.
+// Volta do Google: troca o comprovante pelo acesso e limpa o endereço. Devolve true se entrou agora.
 export async function finishLogin(){
-  const p=new URLSearchParams(location.search),code=p.get('code'),error=p.get('error');
-  if(!code&&!error)return false;
-  const verifier=localStorage.getItem(CONTA_PKCE);localStorage.removeItem(CONTA_PKCE);
-  window.history.replaceState(null,'',location.pathname+location.hash);
+  const p=new URLSearchParams(location.hash.slice(1)),token=p.get('id_token'),error=p.get('error');
+  if(!p.has('state')||!token&&!error)return false;
+  let asked=null;try{asked=JSON.parse(localStorage.getItem(CONTA_PEDIDO))}catch{}localStorage.removeItem(CONTA_PEDIDO);
+  window.history.replaceState(null,'',location.pathname+location.search);
   if(error)throw Error(error==='access_denied'?'Você cancelou a entrada com o Google.':'Não foi possível entrar com o Google. Tente novamente.');
-  if(!verifier)return false;
-  contaKeep(await contaAuth('token?grant_type=pkce',{auth_code:code,code_verifier:verifier}));return true;
+  if(!asked||asked.state!==p.get('state')||Date.now()-asked.at>36e5)throw Error('A entrada demorou ou não saiu deste navegador. Tente novamente.');
+  contaKeep(await contaAuth('token?grant_type=id_token',{provider:'google',id_token:token,nonce:asked.nonce}));return true;
 }
 
 let contaRefresh=null;

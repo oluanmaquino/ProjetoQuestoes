@@ -14,7 +14,7 @@ Todos os caminhos são relativos, inclusive dados, imagens e service worker; fun
 
 ## Área do administrador: usuário e senha
 
-Clique em **Área do administrador**. Use o usuário e a senha definidos por quem administra o site. Por privacidade, a senha em texto não acompanha os arquivos que serão publicados. O usuário inicial é **admin**.
+O site não mostra botão para esta área. Abra `https://questoes.aquinosistemas.dev/#login` e use o usuário e a senha definidos por quem administra o site. Por privacidade, a senha em texto não acompanha os arquivos que serão publicados. O usuário inicial é **admin**.
 
 Os botões de cadastro, edição, exclusão, disciplinas, importação, exportação e administração de flashcards ficam ocultos ou bloqueados na interface antes do login. URLs diretas de telas administrativas também levam ao formulário de acesso. A sessão termina ao sair ou recarregar a página.
 
@@ -57,7 +57,7 @@ Reúne toda questão que o aluno já errou, com a alternativa marcada, a certa, 
 
 ## Conta do aluno
 
-Resolver questões não exige conta. Quem entra com o Google tem respostas, caderno de erros, anotações, cargo, meta e rodada em andamento salvos no Supabase, iguais em todos os aparelhos. O que já foi respondido no aparelho sobe no primeiro login. Sem internet, as respostas ficam no aparelho e sobem depois. Ao sair, o progresso é retirado do aparelho e continua na conta.
+Resolver questões não exige conta. O login vai direto ao Google e volta para o próprio site, por isso cada endereço (site e painel) precisa estar em **Authorized redirect URIs** do cliente no Google Cloud, com a barra no fim. Quem entra com o Google tem respostas, caderno de erros, anotações, cargo, meta e rodada em andamento salvos no Supabase, iguais em todos os aparelhos. O que já foi respondido no aparelho sobe no primeiro login. Sem internet, as respostas ficam no aparelho e sobem depois. Ao sair, o progresso é retirado do aparelho e continua na conta.
 
 - **conta.js** guarda o endereço do projeto e a chave pública. Ela pode ficar no site: as regras do banco (RLS) só liberam a cada aluno os próprios dados. Nunca coloque aqui a chave secreta (service_role).
 - **Zerar estatísticas**, em Desempenho, apaga tudo ou uma matéria, em todos os aparelhos.
