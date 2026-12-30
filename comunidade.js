@@ -1,7 +1,7 @@
 // Comunidade: avatares, porcentagem das alternativas, comentários, curtidas e avisos do sino.
-import {esc} from './core.js?v=29';
-import {accountUser,accountCall,openCall} from './conta.js?v=29';
-import {EDITOR_MAX,editorHtml,readEditor,richHtml,startEditor} from './editor.js?v=29';
+import {esc} from './core.js?v=30';
+import {accountUser,accountCall,openCall} from './conta.js?v=30';
+import {EDITOR_MAX,editorHtml,readEditor,richHtml,startEditor} from './editor.js?v=30';
 
 export const AVATARS={
   coruja:['Coruja','#5b7a3a','<path d="M24 30l12 8h28l12-8-2 26a24 26 0 0 1-48 0z" fill="#8a6242"/><ellipse cx="50" cy="76" rx="17" ry="13" fill="#d9bd97"/><path d="M42 72l4 4 4-4 4 4 4-4M45 80l5 4 5-4" stroke="#8a6242" stroke-width="2.2" fill="none"/><circle cx="38" cy="48" r="13" fill="#f4e6cd"/><circle cx="62" cy="48" r="13" fill="#f4e6cd"/><circle cx="39" cy="48" r="6.5" fill="#1d1f1c"/><circle cx="40.5" cy="46.4" r="2.08" fill="#fff"/><circle cx="61" cy="48" r="6.5" fill="#1d1f1c"/><circle cx="62.5" cy="46.4" r="2.08" fill="#fff"/><path d="M45.5 56h9L50 65z" fill="#f0a93b"/>'],
@@ -26,7 +26,7 @@ export function avatarSvg(id,label=''){
 }
 
 // ---------- Estado ----------
-const SOC_MIN=10,SOC_SHOWN=3,SOC_REPLIES=2,SOC_REASONS=['Ofensa','Propaganda','Informação errada','Outro motivo'];
+const SOC_MIN=5,SOC_SHOWN=3,SOC_REPLIES=2,SOC_REASONS=['Ofensa','Propaganda','Informação errada','Outro motivo'];
 let socApp={},socMe=null,socNotices=[],socFresh=0,socMeAt=0;
 const socData=new Map(),socQuestions=new Map(),socDrafts=new Map(),socAll=new Set(),socSort=new Map();
 let socOpen={menu:'',ask:'',reply:'',mark:''},socQueue=new Set(),socTimer=null;
@@ -72,6 +72,9 @@ function statsHtml(id){
   if(total<SOC_MIN)return head+`<p class="cm-note">A porcentagem aparece quando ${SOC_MIN} pessoas responderem esta questão. ${SOC_MIN-total===1?'Falta 1.':`Faltam ${SOC_MIN-total}.`}</p>`;
   return head+list.map((n,i)=>{const p=Math.round(100*n/total);return `<div class="stats-row ${i===q.answer?'right':''}"><b>${q.ce?'CE'[i]:'ABCDE'[i]}</b><i><u style="width:${p}%"></u></i><span>${p}%</span></div>`}).join('')+'<p class="cm-note">Conta só a primeira resposta de cada pessoa.</p>';
 }
+// Porcentagem ao lado de cada alternativa, depois de responder.
+function shareText(id,i){const p=socData.get(id)?.picks;if(!p)return '';const total=Object.values(p).reduce((a,b)=>a+b,0);return total<SOC_MIN?'':Math.round(100*(p[i]??0)/total)+'%'}
+export function pickShare(q,i){if(socOff())return '';socKnow(q);const t=shareText(q.id,i);return `<span class="option-share" data-share="${esc(q.id)}" data-index="${i}" title="Alunos que marcaram esta alternativa" ${t?'':'hidden'}>${t}</span>`}
 const socFail=(id,d)=>`<p class="cm-note">${esc(d.error)} <button class="cm-more" data-action="soc-again" data-id="${esc(id)}">Tentar de novo</button></p>`;
 
 // ---------- Comentários ----------
@@ -104,6 +107,7 @@ function socialHtml(id){
 function socPaint(id){
   const n=socTotal(socData.get(id));
   for(const el of document.querySelectorAll('[data-count]'))if(el.dataset.count===id){el.textContent=n||'';el.hidden=!n}
+  for(const el of document.querySelectorAll('[data-share]'))if(el.dataset.share===id){const t=shareText(id,el.dataset.index);el.textContent=t;el.hidden=!t}
   for(const el of document.querySelectorAll('[data-stats]'))if(el.dataset.stats===id){const html=statsHtml(id);if(el.innerHTML!==html)el.innerHTML=html}
   for(const el of document.querySelectorAll('[data-social]')){
     if(el.dataset.social!==id)continue;

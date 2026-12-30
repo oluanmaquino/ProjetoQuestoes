@@ -68,13 +68,15 @@ Resolver questões não exige conta. Quem entra com o Google tem respostas, cade
 
 Embaixo de cada questão há cinco abas: Explicação, Comentários, Estatísticas, Minha anotação e Avisar erro. As três primeiras abrem depois de responder; a Explicação já vem aberta. Os comentários aparecem dos mais curtidos aos menos, aceitam negrito, itálico, sublinhado, marca-texto e listas e têm até 1.000 letras. Ler não exige conta; comentar, curtir, responder e denunciar exige conta e apelido. Links são recusados. Com 3 denúncias, o comentário sai do site até a equipe decidir, no painel. O sino mostra respostas e curtidas recebidas.
 
-A porcentagem de cada alternativa conta só a primeira resposta de cada pessoa, com ou sem conta, e aparece quando a questão tem 10 respostas (`SOC_MIN`, em comunidade.js).
+A porcentagem de cada alternativa conta só a primeira resposta de cada pessoa, com ou sem conta, e aparece quando a questão tem 5 respostas (`SOC_MIN`, em comunidade.js), ao lado de cada alternativa e na aba Estatísticas. Quem já respondeu a questão vê, em cima dela, se acertou ou errou na última vez.
+
+Sem conta, o aluno responde até 10 questões diferentes por dia (`FREE_DAY`, em app.js), sem simulado nem caderno de erros. A contagem fica no navegador. A ordem das questões do dia é a mesma para todos os que estão sem conta.
 
 **A cada versão nova**, troque o número `?v=` em index.html, app.js, comunidade.js e sw.js (e em painel-questoes, quando editor.js mudar lá também) e o `VERSION` do sw.js. É isso que faz todos receberem os arquivos novos na mesma hora.
 
 ## Mudança de endereço
 
-O site fica em dois endereços, publicados do mesmo repositório: o antigo (GitHub Pages) e o novo, definido em `NEW_SITE`, no app.js. Quando o novo está no ar, quem abre o antigo recebe o convite para levar o progresso e entrar na conta. Quem ainda não tem progresso vai direto para o novo. Não configure o domínio em Settings → Pages: o GitHub passaria a redirecionar o endereço antigo e o progresso dos alunos ficaria inacessível.
+O site fica em dois endereços, publicados do mesmo repositório: o antigo (GitHub Pages) e o novo, definido em `NEW_SITE`, no app.js. Quando o novo está no ar, quem abre o antigo vê só o aviso de mudança, com um botão que leva ao novo e carrega o progresso, se houver. A área do administrador (`#login`) continua abrindo no antigo. Não configure o domínio em Settings → Pages: o GitHub passaria a redirecionar o endereço antigo e o progresso dos alunos ficaria inacessível.
 
 ## Desempenho
 
